@@ -1,6 +1,6 @@
 # ⚡ LabAPI
 
-**This documentation isn't finished as LabAPI isn't released yet.**
+**This documentation isn't finished as LabAPI isn't fully released yet.**
 
 ## Guides
 
