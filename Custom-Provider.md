@@ -1,9 +1,3 @@
----
-description: >-
-  You can make your custom permissions provider if you don't want to directly
-  use permissions.yml
----
-
 # 💿 Custom Provider
 
 There are some cases where you need to fetch permissions from an external database or web server. In these cases LabAPI has you covered with custom Permission Providers.
