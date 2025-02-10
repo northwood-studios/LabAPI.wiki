@@ -24,7 +24,7 @@
 * Features
   * [📄 Logger](https://github.com/northwood-studios/LabAPI/wiki/Logger)
   * [🍀 Permissions](https://github.com/northwood-studios/LabAPI/wiki/Permissions)
-    * [💿 Custom Provider](https://github.com/northwood-studios/LabAPI/wiki/Custom-Providerd)
+    * [💿 Custom Provider](https://github.com/northwood-studios/LabAPI/wiki/Custom-Provider)
 * Guides
   * [⌛ M.E.C.](https://github.com/northwood-studios/LabAPI/wiki/M.E.C.)
   * [❗ Commands](https://github.com/northwood-studios/LabAPI/wiki/Commands)
