@@ -1,7 +1,3 @@
----
-description: A step by step guide to installing a plugin.
----
-
 # 🧩 Installing Plugins
 
 ## Install the LabAPI Framework
