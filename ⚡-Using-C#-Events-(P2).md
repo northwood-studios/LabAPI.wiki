@@ -1,22 +1,8 @@
----
-description: >-
-  LabAPI is an event based framework. You can hook into these events to edit
-  their parameters and access them as they are triggered.
----
-
-# ⚡ Using events
-
 ## Before using events
 
 Before using events, you will have to subscribe your handlers to the desired events. There are currently two ways of registering events in LabAPI.
-
-{% content-ref url="using-events.md" %}
-[using-events.md](using-events.md)
-{% endcontent-ref %}
-
-{% content-ref url="using-events-1.md" %}
-[using-events-1.md](using-events-1.md)
-{% endcontent-ref %}
+- [using-events.md](using-events.md)
+- [using-events-1.md](using-events-1.md)
 
 You can choose the one you like the most. Meanwhile, a custom events handler may be easier to work with for beginners, legacy events can give more freedom in the development stage.
 
