@@ -1,5 +1,3 @@
-# ⬆️ Updating Plugins
-
 ## Manual File Replacement
 Updating plugins is a straight forward process, you simply must replace the old `.dll` with the newly updated one.
 
