@@ -6,12 +6,16 @@ public class MyFirstPlugin : Plugin
 {
     // The name of the plugin
     public override string Name { get; } = "My First Plugin";
+
     // The description of the plugin
     public override string Description { get; } = "This plugin does magic!";
+
     // The author of the plugin
     public override string Author { get; } = "Me!"
+
     // The current version of the plugin
     public override Version Version { get; } = new Version(1, 0, 0, 0);
+
     // The required version of LabAPI (usually the version the plugin was built with)
     public override Version RequiredApiVersion { get; } = new (LabApiProperties.CompiledVersion);
 }
