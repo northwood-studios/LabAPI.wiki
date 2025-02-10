@@ -1,7 +1,3 @@
----
-description: You can create commands inside your plugins for users to interact with.
----
-
 # ❗ Commands
 
 ## Command Types
@@ -16,9 +12,7 @@ There are 3 different base command types you can use:
 
 To create an individual command, you may follow the next example:
 
-{% hint style="warning" %}
 Commands need to inherit `ICommand` and have an attribute of the desired typ&#x65;**.**
-{% endhint %}
 
 ```csharp
 [CommandHandler(typeof(ClientCommandHandler))]
