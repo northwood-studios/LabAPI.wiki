@@ -1,16 +1,9 @@
----
-description: >-
-  In case you need more flexibility or customization, the configuration system
-  has you covered!
----
-
 # ⚙️ Advanced Configurations
 
 ## Getting a configuration
 
 To get a configuration from a file, you just have to use the configuration extensions in your plugin class. You can see how in the following example:
 
-{% code title="MyFirstPlugin.cs" %}
 ```csharp
 public class MyFirstPlugin : Plugin
 {
@@ -26,11 +19,9 @@ public class MyFirstPlugin : Plugin
     }
 }
 ```
-{% endcode %}
 
 By default, if the user has broken the configuration file, an error will appear in the console and `LoadConfig` will return `null`. You can catch this with `TryLoadConfig`:
 
-{% code title="MyFirstPlugin.cs" %}
 ```csharp
 private bool _hasIncorrectSettings = false;
 
@@ -51,13 +42,11 @@ public override void Enable()
         return;
     }
 ```
-{% endcode %}
 
 ## Saving a configuration
 
 To save a configuration, you just have to call the `SaveConfig<T>(T, string)` method inside your plugin class:
 
-{% code title="MyFirstPlugin.cs" %}
 ```csharp
 public override void Enable()
 {
@@ -68,7 +57,6 @@ public override void Enable()
     this.SaveConfig("lvls.yml", LevelingConfiguration);
 }
 ```
-{% endcode %}
 
 In this case, the configuration file would be overridden with the property `NeededExp` changed to 50.
 
