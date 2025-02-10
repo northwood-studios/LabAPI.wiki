@@ -1,5 +1,3 @@
-# ⚡ Custom Event Handlers
-
 ## Creating your Custom Event Handlers
 
 For this example, we will create an empty class called `MyCustomEventHandlers.cs`.
