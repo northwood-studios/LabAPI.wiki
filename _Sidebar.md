@@ -1,6 +1,6 @@
 # Table of contents
 
-* [⚡ LabAPI](Home.md)
+* [⚡ LabAPI (Home)](https://github.com/northwood-studios/LabAPI/wiki/Home)
 
 ## GUIDES
 
