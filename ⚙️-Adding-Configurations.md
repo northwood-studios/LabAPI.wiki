@@ -1,5 +1,3 @@
-# ⚙️ Simple Plugin Configuration
-
 ## Simple Configurable Plugin
 
 If you only need a plugin with one configuration file, you can use the `Plugin<T>` class. To use it, you just have to edit your `Plugin` class to inherit from `Plugin<T>`.
