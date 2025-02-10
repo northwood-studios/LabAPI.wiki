@@ -1,7 +1,3 @@
----
-description: This is the legacy way of handing events. Based in the c# event scheme.
----
-
 # ⚡ Legacy Events
 
 ## Subscribing to events
