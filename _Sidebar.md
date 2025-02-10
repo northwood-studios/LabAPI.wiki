@@ -1,10 +1,10 @@
 # Table of contents
 
-* [⚡ LabAPI](README.md)
+* [⚡ LabAPI](Home.md)
 
 ## GUIDES
 
-* [🧩 Installing Plugins](guides/installing-plugins.md)
+* [🧩 Installing Plugins](guides/Installing-Plugins.md)
 * [⬆️ Updating Plugins](guides/updating-plugins.md)
 * [⚙️ Configuring Plugins](guides/configuring-plugins.md)
 
