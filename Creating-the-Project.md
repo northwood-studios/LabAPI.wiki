@@ -1,8 +1,4 @@
----
-description: Creating the project is the first step to build a plugin!
----
-
-# ❔ Creating the project
+# ❔ Creating the Project
 
 In order to create a project for LabAPI you need to have the following tools or requirements:
 
