@@ -1,5 +1,3 @@
-# ⚡ Legacy Events
-
 ## Subscribing to events
 
 All your event subscriptions should be done when your plugin is enabled.
