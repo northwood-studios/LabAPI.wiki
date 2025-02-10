@@ -1,5 +1,3 @@
-# ⚙️ Adding Configurations
-
 ## Configuration Class
 
 Any class that can be serialized is a class that can be used for configurations.
