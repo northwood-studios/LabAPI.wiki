@@ -1,5 +1,3 @@
-# ❗ Commands
-
 ## Command Types
 
 There are 3 different base command types you can use:
