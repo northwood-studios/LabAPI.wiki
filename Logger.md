@@ -1,7 +1,3 @@
----
-description: LabAPI provides a custom console printer.
----
-
 # 📄 Logger
 
 Due to the nature of the game, `System.Console` won't work. To print your messages inside the server's console, you should use **LabAPI's Logger**.
@@ -22,10 +18,11 @@ Logs are a useful way of showing information inside the console to the end user,
 
 LabAPI's Logger contains a `Debug` method, this one accepts a boolean parameter that you can use to easily avoid showing the log in production cases.
 
-<pre class="language-csharp"><code class="lang-csharp">public override void Enable()
+```cs
+public override void Enable()
 {
-<strong>    Logger.Debug("This will only be shown in production.", _isInProduction);
-</strong>}
-</code></pre>
+    Logger.Debug("This will only be shown in production.", _isInProduction);
+}
+```
 
 In some cases, it may be useful to integrate a setting like `ShowDebug` which users can enable to help troubleshooting any issues they may encounter.
