@@ -5,7 +5,7 @@
 ## GUIDES
 
 * [🧩 Installing Plugins](https://github.com/northwood-studios/LabAPI/wiki/Installing-Plugins)
-* [⬆️ Updating Plugins](https://github.com/northwood-studios/LabAPI/wiki/Configuring-Plugins)
+* [⬆️ Updating Plugins](https://github.com/northwood-studios/LabAPI/wiki/Updating-Plugins)
 * [⚙️ Configuring Plugins](https://github.com/northwood-studios/LabAPI/wiki/Configuring-Plugins)
 
 ## Development
