@@ -1,5 +1,3 @@
-# 👀 Writing Your First Plugin
-
 ## First Lines of Code
 
 LabAPI implements a Module Pattern to load plugins. Because of this, plugins should have a main class that implements the `Plugin` abstract class.
