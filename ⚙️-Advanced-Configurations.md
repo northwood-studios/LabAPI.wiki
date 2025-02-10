@@ -1,5 +1,3 @@
-# ⚙️ Advanced Configurations
-
 ## Getting a configuration
 
 To get a configuration from a file, you just have to use the configuration extensions in your plugin class. You can see how in the following example:
