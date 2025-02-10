@@ -1,10 +1,3 @@
----
-description: >-
-  More Effective Coroutines is an improved implementation of coroutines that
-  runs about twice as fast as Unity’s coroutines do and has zero per-frame
-  memory allocations.
----
-
 # ⌛ MEC
 
 You should use MEC for small things like delaying actions for some seconds or creating loops.
@@ -38,8 +31,10 @@ public IEnumerator<float> MyCoroutine(Player player) // You can pass arguments
 {
     player.Role = RandomRoles.GetOne();
     yield return Timing.WaitForSeconds(5); // Stops execution for 5 seconds
+
     player.ShowBroadcast("See you in the next frame!");
     yield return Timing.WaitForOneFrame; // Stops execution for 1 frame
+
     player.ShowBroadcast("There you are!")
 }
 ```
