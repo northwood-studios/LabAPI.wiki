@@ -1,7 +1,3 @@
----
-description: LabAPI provides a way to handle players through the use of permissions.
----
-
 # 🍀 Permissions
 
 ## Check if a player has a permission
@@ -50,9 +46,7 @@ Permission Providers are instances that handle a way of retrieving, saving and a
 
 You can read more about permission providers in here:
 
-{% content-ref url="custom-provider.md" %}
-[custom-provider.md](custom-provider.md)
-{% endcontent-ref %}
+[Custom Provider](https://github.com/northwood-studios/LabAPI/wiki/Custom-Provider)
 
 You can get all the permissions of a player based on their permission provider using the following methods.
 
