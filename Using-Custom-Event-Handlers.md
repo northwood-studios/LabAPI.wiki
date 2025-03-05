@@ -24,14 +24,14 @@ public class MyCustomEventHandlers : CustomEventsHandler
 
 All your event subscriptions should be done when your plugin is being enabled.
 
-Instead of subscribing each method, you can pass your handler to `RegisterEventHandlers` inside `CustomHandlersManager`
+Instead of subscribing each method, you can pass your handler to `RegisterEventsHandler` inside `CustomHandlersManager`
 
 ```csharp
 public MyCustomEventHandlers Events { get; } = new ();
 
 public override void Enable()
 {
-    CustomHandlersManager.RegisterEventHandler(Events);
+    CustomHandlersManager.RegisterEventsHandler(Events);
 }
 ```
 
@@ -39,11 +39,11 @@ public override void Enable()
 
 At the same time, all your event unsubscriptions should be done when your plugin is being disabled.
 
-You can use again`CustomHandlersManager`, ⁣ but this time calling `UnregisterEventHandler`.
+You can use again`CustomHandlersManager`, ⁣ but this time calling `UnregisterEventsHandler`.
 
 ```csharp
 public override void Disable()
 {
-    CustomHandlersManager.UnregisterEventHandler(Events);
+    CustomHandlersManager.UnregisterEventsHandler(Events);
 }
 ```
