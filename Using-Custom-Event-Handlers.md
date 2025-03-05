@@ -5,13 +5,13 @@ For this example, we will create an empty class called `MyCustomEventHandlers.cs
 All your custom event handlers class has to do is to inherit `CustomEventHandlers`.
 
 ```csharp
-public class MyCustomEventHandlers : CustomEventHandlers
+public class MyCustomEventHandlers : CustomEventHandler
 ```
 
 And voilà, you can start using any event inside LabAPI by just overriding its target method.
 
 ```csharp
-public class MyCustomEventHandlers : CustomEventHandlers
+public class MyCustomEventHandlers : CustomEventHandler
 {
     public override void OnRoundEnded(RoundEndedEventArgs args)
     {
@@ -31,7 +31,7 @@ public MyCustomEventHandlers Events { get; } = new ();
 
 public override void Enable()
 {
-    CustomHandlersManager.RegisterEventHandlers(Events);
+    CustomHandlersManager.RegisterEventHandler(Events);
 }
 ```
 
@@ -39,11 +39,11 @@ public override void Enable()
 
 At the same time, all your event unsubscriptions should be done when your plugin is being disabled.
 
-You can use again`CustomHandlersManager`, ⁣ but this time calling `UnregisterEventHandlers`.
+You can use again`CustomHandlersManager`, ⁣ but this time calling `UnregisterEventHandler`.
 
 ```csharp
 public override void Disable()
 {
-    CustomHandlersManager.UnregisterEventHandlers(Events);
+    CustomHandlersManager.UnregisterEventHandler(Events);
 }
 ```
