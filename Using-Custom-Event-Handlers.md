@@ -2,16 +2,16 @@
 
 For this example, we will create an empty class called `MyCustomEventHandlers.cs`.
 
-All your custom event handlers class has to do is to inherit `CustomEventHandlers`.
+All your custom event handlers class has to do is to inherit `CustomEventsHandler`.
 
 ```csharp
-public class MyCustomEventHandlers : CustomEventHandler
+public class MyCustomEventHandlers : CustomEventsHandler
 ```
 
 And voilà, you can start using any event inside LabAPI by just overriding its target method.
 
 ```csharp
-public class MyCustomEventHandlers : CustomEventHandler
+public class MyCustomEventHandlers : CustomEventsHandler
 {
     public override void OnRoundEnded(RoundEndedEventArgs args)
     {
