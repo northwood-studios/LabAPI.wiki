@@ -16,10 +16,8 @@ This guide covers how to remove elements and canvases.
 Remove an element from the hierarchy with the `Remove()` method:
 
 ```csharp
-// Remove an element from the hierarchy
+// Remove an element from the hierarchy and all of its children
 myElement.Remove(); // Removes from all clients and server
-
-// This also removes all children of myElement
 ```
 
 ### What Remove() Does
