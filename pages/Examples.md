@@ -606,7 +606,7 @@ public class ScoreboardUI : IDisposable
 	private void UpdateEntries()
 	{
 		List<ScoreData> sorted = Scores.Values
-			.OrderByDescending(s => s.Score)
+			.OrderByDescending(static s => s.Score)
 			.ToList();
 
 		for (int i = 0; i < Entries.Count; i++)
