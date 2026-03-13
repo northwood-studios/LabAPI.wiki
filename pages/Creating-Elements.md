@@ -34,6 +34,10 @@ canvas.Text.Color = Color.white;
 // Make it fill the screen
 canvas.Flex.Grow = 1f;
 ```
+#### Visual Example
+
+*A canvas with semi-transparent dark background covering the screen*
+
 ![Result](../images/example2.png)
 
 ### Canvas Properties
@@ -42,11 +46,6 @@ canvas.Flex.Grow = 1f;
 | --- | --- | --- |
 | `DefaultVisibility` | `CanvasVisibility` | Initial visibility (`Visible` or `Hidden`) |
 | `SortOrder` | `int?` | UI layering priority (higher = on top) |
-
-#### Visual Example
-
-*A canvas with semi-transparent dark background covering the screen*
-
 ---
 
 ## Adding Container Elements
@@ -70,6 +69,11 @@ container.Spacing.MarginTop = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginLeft = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginRight = new Length(20, LengthUnit.Pixel);
 ```
+
+#### Visual Example
+
+*A container panel with padding, rounded corners, and background color*
+
 ![Result](../images/example3.png)
 
 ### Container Element Methods
@@ -78,10 +82,6 @@ container.Spacing.MarginRight = new Length(20, LengthUnit.Pixel);
 | --- | --- | --- |
 | `AddElement()` | `DisplayElement` | Add a child container element |
 | `AddText(string text)` | `DisplayText` | Add a child text element |
-
-#### Visual Example
-
-*A container panel with padding, rounded corners, and background color*
 
 ---
 
@@ -110,6 +110,11 @@ titleText.Text.TextShadow = new TextShadow
 // Configure spacing
 titleText.Spacing.MarginBottom = 10f;
 ```
+
+#### Visual Example
+
+*Different text fonts, sizes, colors, shadows, and alignment options*
+
 ![Result](../images/example4.png)
 
 ### Text Element Properties
@@ -119,10 +124,6 @@ titleText.Spacing.MarginBottom = 10f;
 | `Value` | `string` | The text content to display |
 
 See [Style Properties](Style-Properties.md#text-textdata) for all text styling options.
-
-#### Visual Example
-
-*Different text fonts, sizes, colors, shadows, and alignment options*
 
 ---
 
@@ -153,6 +154,10 @@ rightPanel.Background.Color = new Color(0.15f, 0.15f, 0.15f);
 DisplayText leftText = leftPanel.AddText("Left Panel");
 DisplayText rightText = rightPanel.AddText("Right Panel");
 ```
+#### Visual Example
+
+*Two-panel layout with nested elements showing left panel (fixed width) and right panel (flex grow)*
+
 ![Result](../images/example5.png)
 
 ### Hierarchy Example
@@ -165,10 +170,6 @@ Canvas (root)
     └── RightPanel (flex grow)
         └── Text: "Right Panel"
 ```
-
-#### Visual Example
-
-*Two-panel layout with nested elements showing left panel (fixed width) and right panel (flex grow)*
 
 ---
 
