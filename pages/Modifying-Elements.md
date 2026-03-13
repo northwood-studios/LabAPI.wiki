@@ -34,9 +34,10 @@ myElement.Position.Top = 100f;
 
 ### Important Notes
 
-- Changes only sync to players who have the canvas spawned
-- Changes sync automatically - no manual update call needed
-- Only modified properties are sent over the network (dirty tracking)
+> [!IMPORTANT]
+> Changes only sync to players who have the canvas spawned.
+> Changes sync automatically - no manual update call needed.
+> Only modified properties are sent over the network (dirty tracking).
 
 ---
 
@@ -223,10 +224,11 @@ public void CenterOnScreen()
 
 ## Performance Tips
 
-1. **Only update when values change** - Don't set the same value repeatedly
-2. **Batch related updates** - Multiple property changes are automatically batched per frame
-3. **Avoid Update() loops** - Only call update methods when values actually change
-4. **Use visibility instead of despawning** - For temporary hiding, use `Display.Display` or canvas visibility methods
+> [!TIP]
+> **Only update when values change** - Don't set the same value repeatedly.
+> **Batch related updates** - Multiple property changes are automatically batched per frame.
+> **Avoid Update() loops** - Only call update methods when values actually change.
+> **Use visibility instead of despawning** - For temporary hiding, use `Display.Display` or canvas visibility methods.
 
 ### Good Pattern
 

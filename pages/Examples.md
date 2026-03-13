@@ -317,6 +317,8 @@ public class AnnouncementUI : IDisposable
 	public AnnouncementUI()
 	{
 		Debug.Log("AnnouncementUI initialized, subscribing to events.");
+		Debug.Log("AnnouncementUI initialized, subscribing to events.");
+
 		ServerEvents.WaitingForPlayers += OnWaitingForPlayers;
 		ServerEvents.RoundRestarted += OnRestart;
 		PlayerEvents.Joined += OnJoined;
