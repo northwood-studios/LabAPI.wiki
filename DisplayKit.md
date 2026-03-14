@@ -38,7 +38,7 @@ canvas.Spawn();
 
 ### Result
 
-![The code above produces this centered welcome message](images/example1.png)
+![The code above produces this centered welcome message](Images/example1.png)
 
 ## Basic Workflow
 
