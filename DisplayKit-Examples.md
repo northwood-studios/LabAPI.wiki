@@ -317,6 +317,8 @@ public class AnnouncementUI : IDisposable
 	public AnnouncementUI()
 	{
 		Debug.Log("AnnouncementUI initialized, subscribing to events.");
+		Debug.Log("AnnouncementUI initialized, subscribing to events.");
+
 		ServerEvents.WaitingForPlayers += OnWaitingForPlayers;
 		ServerEvents.RoundRestarted += OnRestart;
 		PlayerEvents.Joined += OnJoined;
@@ -604,7 +606,7 @@ public class ScoreboardUI : IDisposable
 	private void UpdateEntries()
 	{
 		List<ScoreData> sorted = Scores.Values
-			.OrderByDescending(s => s.Score)
+			.OrderByDescending(static s => s.Score)
 			.ToList();
 
 		for (int i = 0; i < Entries.Count; i++)

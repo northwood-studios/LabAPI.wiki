@@ -16,10 +16,8 @@ This guide covers how to remove elements and canvases.
 Remove an element from the hierarchy with the `Remove()` method:
 
 ```csharp
-// Remove an element from the hierarchy
+// Remove an element from the hierarchy and all of its children
 myElement.Remove(); // Removes from all clients and server
-
-// This also removes all children of myElement
 ```
 
 ### What Remove() Does
@@ -58,9 +56,9 @@ foreach (IDisplayElement child in parentElement.Children)
 public void ClearPanel(DisplayElement panel)
 {
     // Create a copy of the list since we're modifying it
-    var children = new System.Collections.Generic.List<IDisplayElement>(panel.Children);
+    List<IDisplayElement> children = new List<IDisplayElement>(panel.Children);
 
-    foreach (var child in children)
+    foreach (IDisplayElement child in children)
     {
         child.Remove();
     }
@@ -77,13 +75,14 @@ public class PlayerListUI
     public void RefreshList()
     {
         // Clear existing entries
-        foreach (var child in listContainer.Children)
+        foreach (IDisplayElement child in listContainer.Children)
         {
             child.Remove();
         }
 
         // Add new entries
-        foreach (var player in GetPlayers())
+        // Add new entries, note: this is just a code example and GetPlayer() and AddPlayerEntry is not implemented!
+        foreach (Player player in GetPlayers())
         {
             AddPlayerEntry(player);
         }
@@ -149,19 +148,18 @@ When using per-player canvases, track them for cleanup:
 ```csharp
 public class HealthBarUI
 {
-    private System.Collections.Generic.Dictionary<int, DisplayCanvas> playerCanvases =
-        new System.Collections.Generic.Dictionary<int, DisplayCanvas>();
+    private Dictionary<int, DisplayCanvas> playerCanvases = new Dictionary<int, DisplayCanvas>();
 
     public void OnPlayerJoined(int connectionId)
     {
-        var canvas = CreateHealthBarCanvas();
+        DisplayCanvas canvas = CreateHealthBarCanvas();
         canvas.Spawn(connectionId);
         playerCanvases[connectionId] = canvas;
     }
 
     public void OnPlayerLeft(int connectionId)
     {
-        if (playerCanvases.TryGetValue(connectionId, out var canvas))
+        if (playerCanvases.TryGetValue(connectionId, out DisplayCanvas canvas))
         {
             canvas.Despawn();
             playerCanvases.Remove(connectionId);
@@ -171,7 +169,7 @@ public class HealthBarUI
     public void OnDisabled()
     {
         // Clean up all canvases
-        foreach (var canvas in playerCanvases.Values)
+        foreach (DisplayCanvas canvas in playerCanvases.Values)
         {
             canvas.Despawn();
         }
@@ -196,6 +194,7 @@ public class EventUI
 
     public void OnDisabled()
     {
+        // clean up your event subscriptions after yourself, then despawn the canvas
         CleanupEventHandlers();
         canvas?.Despawn();
     }
@@ -225,7 +224,7 @@ public void OnDisabled()
 public void OnRoundEnd()
 {
     // Despawn all UI canvases
-    foreach (var canvas in GetActiveCanvases())
+    foreach (DisplayCanvas canvas in GetActiveCanvases())
     {
         canvas.Despawn();
     }
@@ -241,14 +240,14 @@ public void OnRoundEnd()
 public void OnPlayerDisconnected(int connectionId)
 {
     // Remove player's health bar
-    if (playerHealthBars.TryGetValue(connectionId, out var healthCanvas))
+    if (playerHealthBars.TryGetValue(connectionId, out DisplayCanvas healthCanvas))
     {
         healthCanvas.Despawn();
         playerHealthBars.Remove(connectionId);
     }
 
     // Remove player's inventory UI
-    if (playerInventoryUIs.TryGetValue(connectionId, out var inventoryCanvas))
+    if (playerInventoryUIs.TryGetValue(connectionId, out DisplayCanvas inventoryCanvas))
     {
         inventoryCanvas.Despawn();
         playerInventoryUIs.Remove(connectionId);
@@ -270,6 +269,7 @@ public void OnDisabled()
     {
         kvp.Value.Despawn();
     }
+
     playerCanvases.Clear();
 
     // Clear all references
@@ -282,13 +282,13 @@ public void OnDisabled()
 
 ## Important Notes
 
-⚠️ **Always despawn canvases** when done to prevent memory leaks and network issues
+> [!WARNING]
+> **Always despawn canvases** when done to prevent memory leaks and network issues
+> **Despawn vs Hide** - Use `Despawn()` when completely done, use `canvas.Hide()` for temporary hiding
+> **Element cleanup** - Elements are automatically cleaned up when their canvas is despawned
 
-⚠️ **Don't reuse despawned canvases** - Create new canvases instead
-
-⚠️ **Despawn vs Hide** - Use `Despawn()` when completely done, use `canvas.Hide()` for temporary hiding
-
-⚠️ **Element cleanup** - Elements are automatically cleaned up when their canvas is despawned
+> [!CAUTION]
+> **Don't reuse despawned canvases** - Create new canvases instead
 
 ---
 

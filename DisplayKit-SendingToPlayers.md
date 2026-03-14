@@ -14,7 +14,8 @@ This guide covers how to spawn canvases to players and control their visibility.
 
 ## Understanding Canvas Scope
 
-**Important:** DisplayKit canvases can be either per-player or global. Understanding the difference is crucial.
+> [!IMPORTANT]
+> DisplayKit canvases can be either per-player or global. Understanding the difference is crucial.
 
 ### Per-Player Canvases
 
@@ -121,13 +122,12 @@ canvas.Spawn(player);
 ```csharp
 public class HealthBarUI
 {
-    private System.Collections.Generic.Dictionary<int, PlayerData> playerHealthBars =
-        new System.Collections.Generic.Dictionary<int, PlayerData>();
+    private Dictionary<int, PlayerData> playerHealthBars = new Dictionary<int, PlayerData>();
 
     public void OnPlayerJoined(int connectionId, float maxHealth)
     {
         // Create unique canvas for this player
-        var canvas = DisplayCanvas.Create();
+        DisplayCanvas canvas = DisplayCanvas.Create();
         canvas.DefaultVisibility = CanvasVisibility.Visible;
 
         // ... setup health bar UI ...
@@ -145,7 +145,7 @@ public class HealthBarUI
     public void UpdatePlayerHealth(int connectionId, float newHealth)
     {
         // Update only this player's health bar
-        if (playerHealthBars.TryGetValue(connectionId, out var data))
+        if (playerHealthBars.TryGetValue(connectionId, out PlayerData data))
         {
             data.HealthText.Value = $"{newHealth:F0} / {data.MaxHealth:F0}";
         }
@@ -160,7 +160,7 @@ Each player needs their own canvas instance:
 ```csharp
 public void CreateUIForAllPlayers()
 {
-    foreach (var player in ReferenceHub.AllHubs)
+    foreach (ReferenceHub player in ReferenceHub.AllHubs)
     {
         // Create unique canvas for each player
         DisplayCanvas individualCanvas = DisplayCanvas.Create();
@@ -259,7 +259,7 @@ canvas.OnPlayerCanvasConstructed += (connection) =>
 ```csharp
 public void SetupCanvasWithCallback()
 {
-    var canvas = DisplayCanvas.Create();
+   DisplayCanvas canvas = DisplayCanvas.Create();
 
     canvas.OnPlayerCanvasConstructed += (connection) =>
     {
@@ -306,13 +306,12 @@ public class GlobalTimerUI
 ```csharp
 public class RoleDisplayUI
 {
-    private System.Collections.Generic.Dictionary<int, DisplayCanvas> playerCanvases =
-        new System.Collections.Generic.Dictionary<int, DisplayCanvas>();
+    private Dictionary<int, DisplayCanvas> playerCanvases = new Dictionary<int, DisplayCanvas>();
 
     public void OnRoleAssigned(int connectionId, string roleName)
     {
         // Create canvas for this specific player
-        var canvas = DisplayCanvas.Create();
+        DisplayCanvas canvas = DisplayCanvas.Create();
         canvas.DefaultVisibility = CanvasVisibility.Visible;
 
         // ... setup role display ...
@@ -326,7 +325,7 @@ public class RoleDisplayUI
     public void OnPlayerDisconnect(int connectionId)
     {
         // Clean up this player's canvas
-        if (playerCanvases.TryGetValue(connectionId, out var canvas))
+        if (playerCanvases.TryGetValue(connectionId, out DisplayCanvas canvas))
         {
             canvas.Despawn();
             playerCanvases.Remove(connectionId);
