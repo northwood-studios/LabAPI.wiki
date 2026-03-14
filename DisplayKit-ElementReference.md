@@ -109,7 +109,7 @@ Generic container element for organizing UI layout. Inherits all styling propert
 
 ### Style Data Containers
 
-DisplayElement has access to all style containers (see [Style Properties](Style-Properties.md)):
+DisplayElement has access to all style containers (see [Style Properties](DisplayKit-StyleProperties.md)):
 
 - `Background` - Background color
 - `Flex` - Flexbox layout
@@ -172,7 +172,7 @@ DisplayText has access to all style containers plus:
 
 - `Text` - Font, size, color, alignment, shadow, etc.
 
-See [Style Properties - Text](Style-Properties.md#text-textdata) for complete text styling reference.
+See [Style Properties - Text](DisplayKit-StyleProperties.md#text-textdata) for complete text styling reference.
 
 ### Usage Example
 
@@ -254,6 +254,6 @@ VisualElement unityElement = element.BaseElement;
 
 ## Next Steps
 
-- [Style Properties](Style-Properties.md) - Complete styling reference
-- [Examples](Examples.md) - Practical usage examples
-- [Sending to Players](Sending-to-Players.md) - Canvas scope and spawning
+- [Style Properties](DisplayKit-StyleProperties.md) - Complete styling reference
+- [Examples](DisplayKit-Examples.md) - Practical usage examples
+- [Sending to Players](DisplayKit-SendingToPlayers.md) - Canvas scope and spawning

@@ -109,7 +109,7 @@ titleText.Spacing.MarginBottom = 10f;
 | --- | --- | --- |
 | `Value` | `string` | The text content to display |
 
-See [Style Properties](Style-Properties.md#text-textdata) for all text styling options.
+See [Style Properties](DisplayKit-StyleProperties.md#text-textdata) for all text styling options.
 
 ---
 
@@ -214,6 +214,6 @@ column.AddText("Description");
 
 ## Next Steps
 
-- [Modifying Elements](../pages/Modifying-Elements.md) - Learn how to update elements after creation
-- [Sending to Players](../pages/Sending-to-Players.md) - Understand per-player vs global canvases
-- [Style Properties](../pages/Style-Properties.md) - Explore all styling options
+- [Modifying Elements](DisplayKit-ModifyingElements.md) - Learn how to update elements after creation
+- [Sending to Players](DisplayKit-SendingToPlayers.md) - Understand per-player vs global canvases
+- [Style Properties](DisplayKit-StyleProperties.md) - Explore all styling options

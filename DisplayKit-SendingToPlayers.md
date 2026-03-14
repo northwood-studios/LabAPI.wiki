@@ -338,5 +338,5 @@ public class RoleDisplayUI
 
 ## Next Steps
 
-- [Element Reference](Element-Reference.md) - Complete canvas API documentation
-- [Examples](Examples.md) - See practical per-player and global canvas examples
+- [Element Reference](DisplayKit-ElementReference.md) - Complete canvas API documentation
+- [Examples](DisplayKit-Examples.md) - See practical per-player and global canvas examples

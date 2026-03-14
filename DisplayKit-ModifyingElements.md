@@ -260,6 +260,6 @@ public void OnUpdate(float deltaTime)
 
 ## Next Steps
 
-- [Deleting Elements](Deleting-Elements.md) - Learn how to remove elements
-- [Sending to Players](Sending-to-Players.md) - Understand canvas scope
-- [Examples](Examples.md) - See practical update examples
+- [Deleting Elements](DisplayKit-DeletingElements.md) - Learn how to remove elements
+- [Sending to Players](DisplayKit-SendingToPlayers.md) - Understand canvas scope
+- [Examples](DisplayKit-Examples.md) - See practical update examples

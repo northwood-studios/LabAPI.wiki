@@ -492,5 +492,5 @@ textElement.Text.Font = FontType.RobotoMonoRegular;
 
 ## Next Steps
 
-- [Element Reference](Element-Reference.md) - Element API documentation
-- [Examples](Examples.md) - See styling in action
+- [Element Reference](DisplayKit-ElementReference.md) - Element API documentation
+- [Examples](DisplayKit-Examples.md) - See styling in action
