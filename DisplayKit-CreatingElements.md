@@ -65,7 +65,7 @@ container.Spacing.MarginTop = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginLeft = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginRight = new Length(20, LengthUnit.Pixel);
 ```
-![Result](../images/example3.png)
+![Result](Images/example3.png)
 
 ### Container Element Methods
 
@@ -101,7 +101,7 @@ titleText.Text.TextShadow = new TextShadow
 // Configure spacing
 titleText.Spacing.MarginBottom = 10f;
 ```
-![Result](../images/example4.png)
+![Result](Images/example4.png)
 
 ### Text Element Properties
 
@@ -140,7 +140,7 @@ rightPanel.Background.Color = new Color(0.15f, 0.15f, 0.15f);
 DisplayText leftText = leftPanel.AddText("Left Panel");
 DisplayText rightText = rightPanel.AddText("Right Panel");
 ```
-![Result](../images/example5.png)
+![Result](Images/example5.png)
 
 ### Hierarchy Example
 
