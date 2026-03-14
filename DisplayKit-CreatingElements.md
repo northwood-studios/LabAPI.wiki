@@ -34,7 +34,7 @@ canvas.Text.Color = Color.white;
 // Make it fill the screen
 canvas.Flex.Grow = 1f;
 ```
-![Result](../images/example2.png)
+![Result](Images/example2.png)
 
 ### Canvas Properties
 
@@ -70,7 +70,7 @@ container.Spacing.MarginTop = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginLeft = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginRight = new Length(20, LengthUnit.Pixel);
 ```
-![Result](../images/example3.png)
+![Result](Images/example3.png)
 
 ### Container Element Methods
 
@@ -110,7 +110,7 @@ titleText.Text.TextShadow = new TextShadow
 // Configure spacing
 titleText.Spacing.MarginBottom = 10f;
 ```
-![Result](../images/example4.png)
+![Result](Images/example4.png)
 
 ### Text Element Properties
 
@@ -153,7 +153,7 @@ rightPanel.Background.Color = new Color(0.15f, 0.15f, 0.15f);
 DisplayText leftText = leftPanel.AddText("Left Panel");
 DisplayText rightText = rightPanel.AddText("Right Panel");
 ```
-![Result](../images/example5.png)
+![Result](Images/example5.png)
 
 ### Hierarchy Example
 
@@ -186,7 +186,7 @@ canvas.Text.Color = Color.white;
 
 DisplayText text = canvas.AddText("Centered Text");
 ```
-![Result](../images/example6.png)
+![Result](Images/example6.png)
 
 ### Full-Screen Panel
 
@@ -199,7 +199,7 @@ panel.Size.Width = Length.Percent(100f);
 panel.Size.Height = Length.Percent(100f);
 panel.Background.Color = Color.black;
 ```
-![Result](../images/example7.png)
+![Result](Images/example7.png)
 
 ### Horizontal Layout
 
@@ -212,7 +212,7 @@ row.AddText("Item 1");
 row.AddText("Item 2");
 row.AddText("Item 3");
 ```
-![Result](../images/example8.png)
+![Result](Images/example8.png)
 
 ### Vertical Layout
 
@@ -225,7 +225,7 @@ column.AddText("Title");
 column.AddText("Subtitle");
 column.AddText("Description");
 ```
-![Result](../images/example9.png)
+![Result](Images/example9.png)
 
 ---
 

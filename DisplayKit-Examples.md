@@ -19,7 +19,7 @@ A simple global welcome message shown to all players.
 
 ### In-Game Preview
 
-![Welcome Message](../images/example1-welcome.png)
+![Welcome Message](Images/example1-welcome.png)
 *Centered welcome message with shadow effect*
 
 ```csharp
@@ -104,10 +104,10 @@ Individual health bars for each player.
 
 ### In-Game Preview
 
-![Health Bar - Green](../images/example2-healthbar-green.png)
+![Health Bar - Green](Images/example2-healthbar-green.png)
 *Health bar at 100% (green)*
 
-![Health Bar - Low Health](../images/example2-healthbar-red.png)
+![Health Bar - Low Health](Images/example2-healthbar-red.png)
 *Health bar at critical level (red)*
 
 ```csharp
@@ -293,7 +293,7 @@ Server-wide announcements that all players see.
 
 ### In-Game Preview
 
-![Server Announcement](../images/example3-announcement.png)
+![Server Announcement](Images/example3-announcement.png)
 *Server announcement banner shown to all players*
 
 ```csharp
@@ -409,7 +409,7 @@ Global scoreboard.
 
 ### In-Game Preview
 
-![Scoreboard Visible](../images/example4-scoreboard.png)
+![Scoreboard Visible](Images/example4-scoreboard.png)
 *Scoreboard shown*
 
 ```csharp

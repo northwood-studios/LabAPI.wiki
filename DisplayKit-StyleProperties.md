@@ -34,7 +34,7 @@ element.Background.Color = new Color(1f, 0f, 0f, 0.5f); // Semi-transparent red
 
 ### Visual Guide
 
-![Background](../images/background-layout.png)
+![Background](Images/background-layout.png)
 
 ---
 
@@ -69,7 +69,7 @@ element.Flex.Basis = Length.Percent(50f);
 
 ### Visual Guide
 
-![Flex Layout Diagram](../images/flex-layout.png)
+![Flex Layout Diagram](Images/flex-layout.png)
 *Flexbox properties: Grow (expands to fill), Shrink (can shrink), Direction (Row/Column)*
 
 ---
@@ -102,7 +102,7 @@ element.Align.JustifyContent = Justify.SpaceEvenly;
 
 ### Visual Guide
 
-![Alignment Properties](../images/alignment.png)
+![Alignment Properties](Images/alignment.png)
 *AlignItems (cross-axis) vs JustifyContent (main-axis) - center, start, end, space between*
 
 ---
@@ -136,7 +136,7 @@ element.Size.MaxHeight = 300f;
 ```
 ### Visual Guide
 
-![Size](../images/size-layout.png)
+![Size](Images/size-layout.png)
 
 ---
 
@@ -175,7 +175,7 @@ element.Spacing.MarginBottom = 5f;
 
 ### Visual Guide
 
-![Spacing](../images/spacing-layout.png)
+![Spacing](Images/spacing-layout.png)
 
 ---
 
@@ -227,7 +227,7 @@ element.Border.Radius = 10f;
 
 ### Visual Guide
 
-![Border Styles](../images/border-styles.png)
+![Border Styles](Images/border-styles.png)
 *Different border widths, colors, and corner radius values*
 
 ---
@@ -267,7 +267,7 @@ element.Position.Top = 10f; // Offset from normal position
 
 ### Visual Guide
 
-![Positioning Modes](../images/positioning.png)
+![Positioning Modes](Images/positioning.png)
 *Absolute positioning (top/left coordinates) vs Relative positioning (offset from flow)*
 
 ---
@@ -303,7 +303,7 @@ element.Transform.TransformOrigin = new TransformOrigin(50, 0, 0); // Rotate aro
 ```
 ### Visual Guide
 
-![Transform](../images/transform-layout.png)
+![Transform](Images/transform-layout.png)
 
 ---
 
@@ -345,7 +345,7 @@ element.Display.Visibility = Visibility.Visible;
 ```
 ### Visual Guide
 
-![Display](../images/display-layout.png)
+![Display](Images/display-layout.png)
 
 ---
 
@@ -437,7 +437,7 @@ textElement.Text.TextShadow = new TextShadow
 
 ### Visual Guide
 
-![Text](../images/text-layout.png)
+![Text](Images/text-layout.png)
 
 ---
 
