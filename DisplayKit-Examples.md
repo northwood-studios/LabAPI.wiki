@@ -40,6 +40,7 @@ public class WelcomeUI : IDisposable
 	public WelcomeUI()
 	{
 		Debug.Log("WelcomeUI initialized, subscribing to events.");
+
 		ServerEvents.WaitingForPlayers += OnWaitingForPlayers;
 		ServerEvents.RoundRestarted += OnRestart;
 		PlayerEvents.Joined += OnJoined;
@@ -188,8 +189,6 @@ public class HealthUI : IDisposable
 
 		public void Update()
 		{
-			Debug.Log("Update values for " + Player.Nickname);
-
 			CurrentHealth = Player.Health;
 			CurrentMaxHealth = Player.MaxHealth;
 
@@ -317,13 +316,12 @@ public class AnnouncementUI : IDisposable
 	public AnnouncementUI()
 	{
 		Debug.Log("AnnouncementUI initialized, subscribing to events.");
-		Debug.Log("AnnouncementUI initialized, subscribing to events.");
 
 		ServerEvents.WaitingForPlayers += OnWaitingForPlayers;
 		ServerEvents.RoundRestarted += OnRestart;
-		PlayerEvents.Joined += OnJoined;
-
 		ServerEvents.RoundStarted += OnStarted;
+		
+		PlayerEvents.Joined += OnJoined;
 	}
 
 	private void OnWaitingForPlayers()
@@ -486,6 +484,7 @@ public class ScoreboardUI : IDisposable
 
 		ServerEvents.WaitingForPlayers += OnWaiting;
 		ServerEvents.RoundRestarted += OnRestart;
+
 		PlayerEvents.Joined += OnJoined;
 		PlayerEvents.Left += OnLeft;
 	}
