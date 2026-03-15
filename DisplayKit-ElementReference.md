@@ -254,6 +254,6 @@ VisualElement unityElement = element.BaseElement;
 
 ## Next Steps
 
-- [Style Properties](DisplayKit-StyleProperties.md) - Complete styling reference
-- [Examples](DisplayKit-Examples.md) - Practical usage examples
-- [Sending to Players](DisplayKit-SendingToPlayers.md) - Canvas scope and spawning
+- [Style Properties](DisplayKit-StyleProperties) - Complete styling reference
+- [Examples](DisplayKit-Examples) - Practical usage examples
+- [Sending to Players](DisplayKit-SendingToPlayers) - Canvas scope and spawning
