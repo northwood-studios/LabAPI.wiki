@@ -214,6 +214,6 @@ column.AddText("Description");
 
 ## Next Steps
 
-- [Modifying Elements](DisplayKit-ModifyingElements.md) - Learn how to update elements after creation
-- [Sending to Players](DisplayKit-SendingToPlayers.md) - Understand per-player vs global canvases
-- [Style Properties](DisplayKit-StyleProperties.md) - Explore all styling options
+- [Modifying Elements](DisplayKit-ModifyingElements) - Learn how to update elements after creation
+- [Sending to Players](DisplayKit-SendingToPlayers) - Understand per-player vs global canvases
+- [Style Properties](DisplayKit-StyleProperties) - Explore all styling options
