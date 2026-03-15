@@ -109,7 +109,7 @@ titleText.Spacing.MarginBottom = 10f;
 | --- | --- | --- |
 | `Value` | `string` | The text content to display |
 
-See [Style Properties](DisplayKit-StyleProperties.md#text-textdata) for all text styling options.
+See [Style Properties](DisplayKit-StyleProperties#text-textdata) for all text styling options.
 
 ---
 
