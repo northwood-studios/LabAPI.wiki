@@ -50,10 +50,10 @@ canvas.Spawn();
 
 ## Pages
 
-- [Creating Elements](DisplayKit-CreatingElements.md) - How to create canvases and elements
-- [Modifying Elements](DisplayKit-ModifyingElements.md) - Updating element properties
-- [Deleting Elements](DisplayKit-DeletingElements.md) - Removing elements and canvases
-- [Sending to Players](DisplayKit-SendingToPlayers.md) - Per-player vs global canvases
-- [Element Reference](DisplayKit-ElementReference.md) - API documentation for elements
-- [Style Properties](DisplayKit-StyleProperties.md) - Complete styling reference
-- [Examples](DisplayKit-Examples.md) - Practical code examples
+- [Creating Elements](DisplayKit-CreatingElements) - How to create canvases and elements
+- [Modifying Elements](DisplayKit-ModifyingElements) - Updating element properties
+- [Deleting Elements](DisplayKit-DeletingElements) - Removing elements and canvases
+- [Sending to Players](DisplayKit-SendingToPlayers) - Per-player vs global canvases
+- [Element Reference](DisplayKit-ElementReference) - API documentation for elements
+- [Style Properties](DisplayKit-StyleProperties) - Complete styling reference
+- [Examples](DisplayKit-Examples) - Practical code examples
