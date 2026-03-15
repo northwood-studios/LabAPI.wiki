@@ -630,4 +630,4 @@ public class ScoreboardUI : IDisposable
 
 ## Next Steps
 
-- [Style Properties](DisplayKit-StyleProperties.md) - Explore all styling options
+- [Style Properties](DisplayKit-StyleProperties) - Explore all styling options
