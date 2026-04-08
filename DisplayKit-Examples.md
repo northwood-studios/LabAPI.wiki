@@ -52,7 +52,6 @@ public class WelcomeUI : IDisposable
 		canvas.DefaultVisibility = CanvasVisibility.Visible;
 
 		canvas.Flex.Grow = 1f;
-		canvas.Background.Color = new Color(0, 0, 0, 0.7f);
 
 		welcomeText = canvas.AddText("Welcome to the Server!");
 		welcomeText.Text.Font = FontType.RobotoBold;
