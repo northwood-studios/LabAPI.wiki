@@ -18,8 +18,8 @@
     * [[⚙️ Simple Plugin Configuration (P2) | Adding-Configurations-(P2)]]
     * [[⚙️ Advanced Configurations | Advanced-Configurations]]
   * ⚡ Using Events
-    * [[⚡ C# Events (P1) | Using-C%23-Events-(P1)]]
-    * [[⚡ C# Events (P2) | Using-C%23-Events-(P2)]]
+    * [[⚡ C# Events (P1) | Using-C#-Events-(P1)]]
+    * [[⚡ C# Events (P2) | Using-C#-Events-(P2)]]
     * [[⚡ Custom Event Handlers | Using-Custom-Event-Handlers]]
 * Features
   * [[📄 Logger | Logger]]
