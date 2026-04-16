@@ -5,10 +5,10 @@
 Checking if a player has a permission or multiple permissions is really easy using the permission provider extensions.
 
 ```csharp
-// We can check for one permission in specific.
+// We can check for one specific permission.
 bool hasPerm = player.HasPermissions("myplugin.permission"); 
 
-// Or for multipe at the same time
+// Or for multiple at the same time
 bool hasPerms = player.HasPermissions("perm1", "perm2");
 
 // In the case of multiple permissions we can check if the player has any of them
@@ -46,7 +46,7 @@ Permission Providers are instances that handle a way of retrieving, saving and a
 
 You can read more about permission providers in here:
 
-[Custom Provider](https://github.com/northwood-studios/LabAPI/wiki/Custom-Provider)
+[[Custom Provider | Custom-Provider]]
 
 You can get all the permissions of a player based on their permission provider using the following methods.
 

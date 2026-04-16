@@ -71,7 +71,3 @@ public override LoadPriority Priority { get; } = LoadPriority.High;
 ```
 
 It can also be useful for some plugins that serve as libraries for other plugins, such as custom permissions systems, etc.
-
-[^1]: The properties that we just saw!
-
-[^2]: This doesn't exist, it is just an example where OnUnloaded may result useful.
