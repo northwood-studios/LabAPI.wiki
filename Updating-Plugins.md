@@ -8,7 +8,7 @@ Same process should apply to dependencies that plugins may depend on. To find if
 >
 > Otherwise, you might end up loading two different instances of the plugin on your server, which will _very_ likely cause problems. 
 
-Read the [Installation Guide](installing-plugins.md) for more information on how to properly [download](installing-plugins#download-plugins) and find the [**plugins** folder](installing-plugins.md#install-plugins).
+Read the [Installation Guide](installing-plugins) for more information on how to properly [download](installing-plugins#download-plugins) and find the [**plugins** folder](installing-plugins#install-plugins).
 
 ## Updating Plugin Configs
 After updating a plugin, its configuration file will update with any newly added settings. This happens automatically after the first restart.
