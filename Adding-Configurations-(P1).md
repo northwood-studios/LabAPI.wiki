@@ -2,7 +2,7 @@
 
 If you only need a plugin with one configuration file, you can use the `Plugin<T>` class. To use it, you just have to edit your `Plugin` class to inherit from `Plugin<T>`.
 
-This is a beginner friendly solution, but we always recommend using the advanced configuration system to handle configurations in case you need more customization or freedom.&#x20;
+This is a beginner-friendly solution, but we always recommend using the advanced configuration system to handle configurations in case you need more customization or freedom.&#x20;
 
 ```csharp
 public class MyFirstPlugin : Plugin<MyPluginConfigurationClass>

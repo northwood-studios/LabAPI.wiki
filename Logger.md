@@ -10,7 +10,7 @@ There are different methods inside the logger to print messages, each method has
 * **Info** - Provides general information about the application's operations. These logs are typically used to track the normal functioning of the application and to provide insights into its behavior.
 * **Warn** - Indicate a potential issue or unexpected situation that does not currently prevent the application from functioning, but may require attention. These logs are used to flag potential problems that could escalate if not addressed.
 * **Error** - Indicate a failure or critical issue that has occurred, which impacts the functionality of the application. These logs are used to record significant problems that need immediate attention.
-* **Debug** - Provide detailed diagnostic information for developers. These logs are typically used during development and troubleshooting to understand the application's internal state and behavior, but can also be used in production if the user specifies it, see more in [#debugging](logger.md#debugging "mention").
+* **Debug** - Provide detailed diagnostic information for developers. These logs are typically used during development and troubleshooting to understand the application's internal state and behavior, but can also be used in production if the user specifies it, see more in [#debugging](#debugging).
 
 ## Debugging
 

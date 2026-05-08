@@ -2,7 +2,7 @@
 
 Before using events, you will have to subscribe your handlers to the desired events. There are currently two ways of registering events in LabAPI.
 - **C# Events**, demonstrated in these examples.
-- **Custom Event Handlers**, demonstrated in their [own special section](https://github.com/northwood-studios/LabAPI/wiki/Using-Custom-Event-Handlers).
+- **Custom Event Handlers**, demonstrated in their [[own special section | Using-Custom-Event-Handlers]].
 
 You can choose the one you like the most. Meanwhile, a custom events handler may be easier to work with for beginners, legacy events can give more freedom in the development stage.
 
