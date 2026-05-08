@@ -38,6 +38,9 @@ canvas.Align.JustifyContent = Justify.Center;
 canvas.Spawn();
 ```
 
+> [!NOTE]
+> You will have to add a reference to `UnityEngine.UIElementsModule` and `UnityEngine.TextRenderingModule` to use certain properties.
+
 ### Result
 
 ![The code above produces this centered welcome message](Images/example1.png)
