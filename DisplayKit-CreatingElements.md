@@ -1,6 +1,8 @@
 # Creating Elements
 
-This guide covers how to create canvases and elements in DisplayKit.
+This guide covers some common approaches for creating DisplayKit elements.
+
+For more customization, see the [[element reference | DisplayKit-ElementReference]]
 
 # Table of Contents
 
