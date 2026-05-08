@@ -35,9 +35,9 @@ myElement.Position.Top = 100f;
 ### Important Notes
 
 > [!IMPORTANT]
-> Changes only sync to players who have the canvas spawned.
-> Changes sync automatically - no manual update call needed.
-> Only modified properties are sent over the network (dirty tracking).
+> - Changes only synchronize to players who have the canvas spawned.
+> - Changes synchronize automatically - no manual update call needed.
+> - Only modified properties are sent over the network (dirty tracking).
 
 ---
 

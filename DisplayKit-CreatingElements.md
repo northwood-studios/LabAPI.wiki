@@ -2,6 +2,9 @@
 
 This guide covers how to create canvases and elements in DisplayKit.
 
+> [!NOTE]
+> You will have to add a reference to `UnityEngine.UIElementsModule` and `UnityEngine.TextRenderingModule` to use certain properties.
+
 ## Table of Contents
 
 - [Creating a Canvas](#creating-a-canvas)
@@ -17,6 +20,7 @@ Use the static factory method to create a new canvas:
 
 ```csharp
 using DisplayKit.Elements;
+using UnityEngine;
 
 // Create a new canvas
 DisplayCanvas canvas = DisplayCanvas.Create();

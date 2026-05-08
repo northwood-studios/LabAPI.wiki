@@ -19,8 +19,8 @@ A simple global welcome message shown to all players.
 
 ### In-Game Preview
 
+*Centered welcome message with shadow effect:*
 ![Welcome Message](Images/example1-welcome.png)
-*Centered welcome message with shadow effect*
 
 ```csharp
 using System;

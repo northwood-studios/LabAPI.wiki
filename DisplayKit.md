@@ -15,6 +15,8 @@
 
 ```csharp
 using DisplayKit.Elements;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 // Create a global canvas (all players see it)
 DisplayCanvas canvas = DisplayCanvas.Create();
