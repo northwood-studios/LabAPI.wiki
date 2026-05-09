@@ -17,7 +17,7 @@ Simply assign new values to properties - changes automatically sync to clients:
 
 ```csharp
 // Change text content
-myText.Value = "Updated text";
+myText.Content = "Updated text";
 
 // Change color
 myElement.Background.Color = Color.red;
@@ -103,7 +103,7 @@ public class TimerUI
 
     public void UpdateTimerText(float timeLeft)
     {
-        timerText.Value = $"Time: {timeLeft:F1}s";
+        timerText.Content = $"Time: {timeLeft:F1}s";
 
         // Change color when low
         if (timeLeft < 10f)
@@ -137,18 +137,18 @@ public void UpdateHealthBar(float healthPercent)
 ```csharp
 public void SetPlayerName(string name)
 {
-    nameText.Value = name;
+    nameText.Content = name;
 }
 
 public void SetScore(int score)
 {
-    scoreText.Value = $"Score: {score}";
+    scoreText.Content = $"Score: {score}";
 }
 
 public void SetMessage(string title, string message)
 {
-    titleText.Value = title;
-    messageText.Value = message;
+    titleText.Content = title;
+    messageText.Content = message;
 }
 ```
 
@@ -240,7 +240,7 @@ public void UpdateScore(int newScore)
     // Only update if value changed
     if (newScore != lastDisplayedScore)
     {
-        scoreText.Value = newScore.ToString();
+        scoreText.Content = newScore.ToString();
         lastDisplayedScore = newScore;
     }
 }
@@ -252,7 +252,7 @@ public void UpdateScore(int newScore)
 // Don't do this - updates every frame even when value hasn't changed
 public void OnUpdate(float deltaTime)
 {
-    scoreText.Value = currentScore.ToString();
+    scoreText.Content = currentScore.ToString();
 }
 ```
 

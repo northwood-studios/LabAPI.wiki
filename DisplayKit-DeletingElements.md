@@ -92,23 +92,23 @@ public class PlayerListUI
 
 ---
 
-## Despawning a Canvas
+## Destroying a Canvas
 
-Remove a canvas from all players and clean up:
+Destroys a canvas from all players and clean up:
 
 ```csharp
 // Remove a canvas from all players and clean up
-canvas.Despawn();
+canvas.Destroy();
 ```
 
-### What Despawn() Does
+### What Destroy() Does
 
 - Sends destruction message to all observers
 - Removes canvas from `DisplayKitManager.ServerCanvases`
 - Cleans up network resources
 - Recycles the canvas ID for future use
 
-### When to Despawn
+### When to Destroy
 
 - When the UI is no longer needed
 - When your plugin disables
@@ -131,7 +131,7 @@ public class MyUI
 
     public void OnDisabled()
     {
-        canvas?.Despawn();
+        canvas?.Destroy();
         canvas = null;
     }
 }

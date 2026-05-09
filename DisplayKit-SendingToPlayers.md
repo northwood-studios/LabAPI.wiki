@@ -327,7 +327,7 @@ public class RoleDisplayUI
         // Clean up this player's canvas
         if (playerCanvases.TryGetValue(connectionId, out DisplayCanvas canvas))
         {
-            canvas.Despawn();
+            canvas.Destroy();
             playerCanvases.Remove(connectionId);
         }
     }
