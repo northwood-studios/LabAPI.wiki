@@ -47,7 +47,7 @@ Most projects need to reference the following assemblies from the `SCPSL_Data/Ma
 
 Click the `New Solution` button on the welcome screen.
 
-![Create-Solution.png](Images/Project/Rider/Create-Solution.png)
+![Create Solution](Images/Project/Rider/Create-Solution.png)
 
 </details>
 
@@ -69,7 +69,7 @@ We'll have to configure some project settings.
 
 Right-click the csproj (green), go to `Edit` -> `Edit LabApiPlugin.csproj` (you'll see your project's name)
 
-![Edit Project.png](Images/Project/Rider/Edit-Project.png)
+![Edit Project](Images/Project/Rider/Edit-Project.png)
 
 </details>
 
@@ -89,7 +89,7 @@ See also: [why these properties?](#faq)
 <details>
 <summary>5. Open the NuGet Tool</summary>
 
-Right-click the project, then `Manage NuGet Packages`
+Right-click the project, then click `Manage NuGet Packages`
 
 ![Open NuGet Tool](Images/Project/Rider/Open-NuGet.png)
 
@@ -139,7 +139,118 @@ Select the references you need, and click OK. If you're missing something, Rider
 
 # Visual Studio
 
-[//]: # (TODO)
+<details>
+<summary>1. Create a Project</summary>
+
+Click `Create a new project` on the home screen.
+
+![Create](Images/Project/VS/Create.png)
+
+</details>
+
+<details>
+<summary>2. Class Library Template</summary>
+
+Choose the `Class Library` template (.NET), then click `Next`
+
+![Class Library](Images/Project/VS/Class-Library.png)
+
+</details>
+
+<details>
+<summary>3. Name the Project</summary>
+
+Give a name to your project, and select where to save it.
+
+![Name](Images/Project/VS/Name.png)
+
+</details>
+
+<details>
+<summary>4. Select Framework</summary>
+
+For now, choose the `.NET 10.0` (`.NET 8.0` or later) option. Click `Next`
+
+![Framework](Images/Project/VS/Frameowrk.png)
+
+</details>
+
+<details>
+<summary>5. Edit the csproj</summary>
+
+Double-click the csproj (green) to edit it.
+
+![Edit Project](Images/Project/VS/Edit-Project.png)
+
+</details>
+
+<details>
+<summary>6. Change Target Framework to net48</summary>
+
+Set the `TargetFramework` property to `net48` (no period there).
+
+Add a `LangVersion` property with value `latest` (or a specific one like `14`).
+
+![Properties](Images/Project/VS/Properties.png)
+
+See also: [why these properties?](#faq)
+
+</details>
+
+<details>
+<summary>7. Open the NuGet Tool</summary>
+
+Right-click the project (green), then click `Manage NuGet Packages...`
+
+![Open NuGet](Images/Project/VS/Open-NuGet.png)
+
+</details>
+
+<details>
+<summary>8. Search for Northwood.LabAPI</summary>
+
+Navigate to the `Browse` tab.
+
+Type `Northwood.LabAPI` into the search bar.
+
+Select the package, click `Install`, then `Apply`
+
+![Search NuGet](Images/Project/VS/Search-NuGet.png)
+
+![Install NuGet](Images/Project/VS/Install-NuGet.png)
+
+</details>
+
+<details>
+<summary>9. Add SCP:SL References</summary>
+
+Right-click the project (green), then click `Add Assembly Reference...`
+
+![Add Reference](Images/Project/VS/Add-Reference.png)
+
+</details>
+
+<details>
+<summary>10. Select Assemblies</summary>
+
+**See the [dedicated server](#dedicated-server) section to locate assemblies.**
+
+Select the references you need, click `Add`, then OK.
+
+![Select References](Images/Project/VS/Select-References.png)
+
+![Pick-References.png](Images/Project/VS/Pick-References.png)
+
+**See the 5th step of [this section](#net-cli) to clean up your csproj a bit** (e.g. for collaboration).
+
+</details>
+
+<details>
+<summary>11. Write Your Plugin</summary>
+
+**Check out [[this article | Writing-Your-First-Plugin]] on writing your first plugin.**
+
+</details>
 
 # .NET CLI
 
