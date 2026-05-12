@@ -1,8 +1,8 @@
 # Sending to Players
 
-This guide covers how to spawn canvases on all (and specific!) players, as well as controlling their visibility.
+This guide covers how to spawn canvases for all (or specific) players, as well as controlling their visibility.
 
-## Table of Contents
+# Table of Contents
 
 - [Understanding Canvas Scope](#understanding-canvas-scope)
 - [Spawning to All Players](#spawning-to-all-players)
@@ -12,17 +12,12 @@ This guide covers how to spawn canvases on all (and specific!) players, as well 
 
 ---
 
-## Understanding Canvas Scope
+# Understanding Canvas Scope
 
 > [!IMPORTANT]
 > DisplayKit canvases can be either per-player or global. Understanding the difference is crucial.
 
-### Per-Player Canvases
-
-- Each player gets their own unique canvas
-- Changes affect only that specific player's view
-- Use when each player needs unique content
-- Examples: Health bars, inventory, role displays, personal stats
+## Per-Player Canvases
 
 ```csharp
 // Per-player canvas - each player gets their own
@@ -30,12 +25,7 @@ DisplayCanvas playerCanvas = DisplayCanvas.Create();
 playerCanvas.Spawn(playerConnectionId);
 ```
 
-### Global Canvases
-
-- Single canvas shared across all spawned players
-- Changes affect ALL observers simultaneously
-- Use for shared UI that everyone sees
-- Examples: Server announcements, countdown timers, scoreboards
+## Global Canvases
 
 ```csharp
 // Global canvas - all players see the same thing
@@ -43,22 +33,30 @@ DisplayCanvas globalCanvas = DisplayCanvas.Create();
 globalCanvas.Spawn(); // Spawns to all current and future players
 ```
 
-### Comparison
+## Comparison
 
-| Feature | Per-Player | Global |
-|---------|-----------|--------|
-| Created per player | Yes | No |
-| Changes affect | One player | All players |
-| Memory usage | Higher | Lower |
-| Network traffic | Per player | Broadcast once |
-| Best for | Personal UI | Shared UI |
-| Spawn method | `Spawn(connectionId)` | `Spawn()` |
+| Feature            | Per-Player                | Global                     |
+|--------------------|---------------------------|----------------------------|
+| Created per player | Yes                       | No                         |
+| Changes affect     | Specific players          | All players                |
+| Memory usage       | Higher                    | Lower                      |
+| Network traffic    | Per player                | Broadcast once             |
+| Best for           | Personal UI               | Shared UI                  |
+| Spawn method       | `Spawn(player)`           | `Spawn()`                  |
+| Examples           | Specific stats, role info | Announcements, scoreboards |
+
+## Late Joiners
+
+When using `canvas.Spawn()` without parameters:
+- Current players receive the canvas immediately
+- New players (late joiners) automatically receive the canvas when they connect
+- This makes it ideal for persistent UI like round timers or server info
 
 ---
 
-## Spawning to All Players
+# Spawning to All Players
 
-### Global Canvas (All Players)
+## Global Canvas (All Players)
 
 ```csharp
 // Spawn to all current AND future players (global canvas)
@@ -68,7 +66,7 @@ canvas.Spawn();
 canvas.DefaultVisibility = CanvasVisibility.Visible;
 ```
 
-### Example: Server Announcement
+## Example: Server Announcement
 
 ```csharp
 public class AnnouncementSystem
@@ -95,18 +93,11 @@ public class AnnouncementSystem
 }
 ```
 
-### Late Joiners
-
-When using `canvas.Spawn()` without parameters:
-- Current players receive the canvas immediately
-- New players (late joiners) automatically receive the canvas when they connect
-- This makes it ideal for persistent UI like round timers or server info
-
 ---
 
-## Spawning to Specific Players
+# Spawning to Specific Players
 
-### Per-Player Canvas
+## Per-Player Canvas
 
 ```csharp
 // Spawn to specific player by connection ID (per-player canvas)
@@ -117,7 +108,9 @@ ReferenceHub player = ...;
 canvas.Spawn(player);
 ```
 
-### Example: Health Bar Per Player
+## Example: Health Bar Per Player
+
+[//]: # (TODO: use LabAPI wrapper)
 
 ```csharp
 public class HealthBarUI
@@ -153,9 +146,11 @@ public class HealthBarUI
 }
 ```
 
-### Multiple Players
+## Multiple Players
 
 Each player needs their own canvas instance:
+
+[//]: # (TODO: use LabAPI wrapper)
 
 ```csharp
 public void CreateUIForAllPlayers()
@@ -174,9 +169,9 @@ public void CreateUIForAllPlayers()
 
 ---
 
-## Visibility Control
+# Visibility Control
 
-### Show/Hide for All Observers
+## Show/Hide for All Observers
 
 ```csharp
 // Show canvas to all observers
@@ -185,28 +180,28 @@ canvas.Show();
 // Hide canvas from all observers
 canvas.Hide();
 
-// Set visibility explicitly
+// Set visibility with a bool
 canvas.SetVisibility(true);  // Show
 canvas.SetVisibility(false); // Hide
 ```
 
-### Show/Hide for Specific Player
+## Show/Hide for Specific Player
 
 ```csharp
 // Show to specific player
-canvas.Show(connectionId);
 canvas.Show(player);
 
 // Hide from specific player
-canvas.Hide(connectionId);
 canvas.Hide(player);
 
 // Set visibility explicitly
-canvas.SetVisibility(connectionId, true);
-canvas.SetVisibility(connectionId, false);
+canvas.SetVisibility(player, true);
+canvas.SetVisibility(player, false);
 ```
 
-### Example: Toggle Scoreboard
+## Example: Toggle Scoreboard
+
+[//]: # (TODO: use LabAPI wrapper)
 
 ```csharp
 public class ScoreboardUI
@@ -227,10 +222,10 @@ public class ScoreboardUI
 }
 ```
 
-### Default Visibility
+## Default Visibility
 
 ```csharp
-// Canvas starts visible when constructed
+// Canvas starts visible when constructed (default behavior)
 canvas.DefaultVisibility = CanvasVisibility.Visible;
 
 // Canvas starts hidden when constructed
@@ -239,9 +234,11 @@ canvas.DefaultVisibility = CanvasVisibility.Hidden;
 
 ---
 
-## Canvas Events
+# Canvas Events
 
-### OnPlayerCanvasConstructed
+[//]: # (TODO: rather inconvenient, maybe add a LabAPI event fired for all canvases, or per instance with Action<Player>)
+
+## OnPlayerCanvasConstructed
 
 Called when a player successfully receives and constructs the canvas:
 
@@ -254,7 +251,7 @@ canvas.OnPlayerCanvasConstructed += (connection) =>
 };
 ```
 
-### Example Usage
+## Example Usage
 
 ```csharp
 public void SetupCanvasWithCallback()
@@ -273,24 +270,23 @@ public void SetupCanvasWithCallback()
 
 ---
 
-## Common Patterns
+# Common Patterns
 
-### Global UI Template
+## Global UI Template
 
 ```csharp
 public class GlobalTimerUI
 {
-    private DisplayCanvas timerCanvas;
+    private DisplayCanvas _timerCanvas;
 
     public void OnRoundStart()
     {
-        timerCanvas = DisplayCanvas.Create();
-        timerCanvas.DefaultVisibility = CanvasVisibility.Visible;
+        _timerCanvas = DisplayCanvas.Create();
 
         // ... setup timer UI ...
 
         // Spawn to ALL players (current and future)
-        timerCanvas.Spawn();
+        _timerCanvas.Spawn();
     }
 
     public void UpdateTime(int secondsRemaining)
@@ -301,7 +297,9 @@ public class GlobalTimerUI
 }
 ```
 
-### Per-Player UI Template
+## Per-Player UI Template
+
+[//]: # (TODO: use LabAPI wrapper)
 
 ```csharp
 public class RoleDisplayUI
@@ -336,7 +334,7 @@ public class RoleDisplayUI
 
 ---
 
-## Next Steps
+# Next Steps
 
 - [Element Reference](DisplayKit-ElementReference) - Complete canvas API documentation
 - [Examples](DisplayKit-Examples) - See practical per-player and global canvas examples
