@@ -53,7 +53,7 @@ Root container for all UI elements.
 
 | Method | Description |
 |--------|-------------|
-| `Despawn()` | Remove canvas from all players and clean up |
+| `Destroy()` | Destroy canvas from all players and clean up |
 
 #### Events
 
@@ -90,7 +90,7 @@ canvas.OnPlayerCanvasConstructed += (connection) =>
 };
 
 // Clean up
-canvas.Despawn();
+canvas.Destroy();
 ```
 
 ---
@@ -181,7 +181,7 @@ See [Style Properties - Text](DisplayKit-StyleProperties.md#text-textdata) for c
 DisplayText label = canvas.AddText("Hello World");
 
 // Update content
-label.Value = "Updated Text";
+label.Content = "Updated Text";
 
 // Style text
 label.Text.Font = FontType.RobotoBold;

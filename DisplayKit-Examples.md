@@ -11,6 +11,7 @@ Practical code examples for common DisplayKit use cases.
 - [Round Countdown Timer (Global)](#example-5-round-countdown-timer-global)
 - [Per-Player Role Display](#example-6-per-player-role-display)
 
+---
 
 ## Example 1: Simple Welcome Message
 
@@ -89,7 +90,7 @@ public class WelcomeUI : IDisposable
 
 	private void OnRestart()
 	{
-		canvas?.Despawn();
+		canvas?.Destroy();
 		canvas = null;
 	}
 
@@ -204,7 +205,7 @@ public class PlayerHealthData : IDisposable
         CurrentHealth = Player.Health;
         CurrentMaxHealth = Player.MaxHealth;
 
-        HealthText.Value = $"{CurrentHealth:F0} / {CurrentMaxHealth:F0}";
+        HealthText.Content = $"{CurrentHealth:F0} / {CurrentMaxHealth:F0}";
 
         // Update bar width
         float healthPercent = CurrentHealth / CurrentMaxHealth;
@@ -221,7 +222,7 @@ public class PlayerHealthData : IDisposable
 
     public void Dispose()
     {
-        Canvas?.Despawn();
+        Canvas?.Destroy();
     }
 }
 
@@ -390,7 +391,7 @@ public class AnnouncementUI : IDisposable
 
 	private IEnumerator<float> AnnouncementHandle(string message, float duration)
 	{
-		announcementText.Value = message;
+		announcementText.Content = message;
 		canvas.Show();
 
 		yield return Timing.WaitForSeconds(duration);
@@ -410,7 +411,7 @@ public class AnnouncementUI : IDisposable
 
 	private void OnRestart()
 	{
-		canvas?.Despawn();
+		canvas?.Destroy();
 		canvas = null;
 	}
 
@@ -588,7 +589,7 @@ public class ScoreboardUI : IDisposable
 	{
 		Entries.Clear();
 		Scores.Clear();
-		_scoreCanvas?.Despawn();
+		_scoreCanvas?.Destroy();
 	}
 
 	private IEnumerator<float> UpdateLoop()
@@ -630,7 +631,7 @@ public class ScoreboardUI : IDisposable
 
 		Scores.Remove(ev.Player);
 
-		Entries.RemoveAll(x => x.Name.Value == ev.Player.Nickname);
+		Entries.RemoveAll(x => x.Name.Content == ev.Player.Nickname);
 		UpdateEntries();
 	}
 
@@ -643,8 +644,8 @@ public class ScoreboardUI : IDisposable
 		for (int i = 0; i < Entries.Count; i++)
 		{
 			ScoreboardEntry entry = Entries[i];
-			entry.Name.Value = $"{sorted[i].Player.Nickname}";
-			entry.Score.Value = $"{sorted[i].Score} xp";
+			entry.Name.Content = $"{sorted[i].Player.Nickname}";
+			entry.Score.Content = $"{sorted[i].Score} xp";
 		}
 	}
 
