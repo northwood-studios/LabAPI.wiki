@@ -20,7 +20,6 @@ using UnityEngine.UIElements;
 
 // Create a global canvas (all players see it)
 DisplayCanvas canvas = DisplayCanvas.Create();
-canvas.DefaultVisibility = CanvasVisibility.Visible;
 canvas.Background.Color = new Color(0, 0, 0, 0.8f);
 
 // Add text

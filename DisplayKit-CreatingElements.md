@@ -16,6 +16,7 @@ For more customization, see the [[element reference | DisplayKit-ElementReferenc
 # Creating a Canvas
 
 Use the static factory method to create a new canvas.
+Canvases are visible by default when they're spawned.
 
 <details>
 <summary>Code</summary>
@@ -28,10 +29,9 @@ using UnityEngine;
 DisplayCanvas canvas = DisplayCanvas.Create();
 
 // Configure canvas properties
-canvas.DefaultVisibility = CanvasVisibility.Visible; // or Hidden
+// canvas.DefaultVisibility = CanvasVisibility.Hidden;
 canvas.SortOrder = 10; // UI layering order
 
-// Set background color
 canvas.Background.Color = new Color(0.1f, 0.1f, 0.1f, 0.9f);
 
 // Sets default text color for all text elements in this canvas
