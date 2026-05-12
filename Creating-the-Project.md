@@ -169,7 +169,7 @@ Give a name to your project, and select where to save it.
 <details>
 <summary>4. Select Framework</summary>
 
-For now, choose the `.NET 10.0` (`.NET 8.0` or later) option. Click `Next`
+For now, choose the `.NET 10.0` (`.NET 8.0` or later) option. Click `Create`
 
 ![Framework](Images/Project/VS/Frameowrk.png)
 
