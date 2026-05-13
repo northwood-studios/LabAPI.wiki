@@ -82,7 +82,7 @@ Add a `LangVersion` property with value `latest` (or a specific one like `14`).
 
 ![Properties](Images/Project/Rider/Properties-Diff.png)
 
-See also: [why these properties?](#faq)
+See also: [why these properties?](#project-properties)
 
 </details>
 
@@ -193,7 +193,7 @@ Add a `LangVersion` property with value `latest` (or a specific one like `14`).
 
 ![Properties](Images/Project/VS/Properties.png)
 
-See also: [why these properties?](#faq)
+See also: [why these properties?](#project-properties)
 
 </details>
 
@@ -323,7 +323,7 @@ Add a `LangVersion` property with value `latest` (or a specific one, e.g. `14`).
 
 ![Properties](Images/Project/Rider/Properties-Diff.png)
 
-See also: [why these properties?](#faq)
+See also: [why these properties?](#project-properties)
 
 </details>
 
