@@ -109,7 +109,7 @@ Install the `Northwood.LabAPI` NuGet package.
 
 To interact with the game, you'll need to reference the game's assemblies.
 
-Open the project dropdown (green), right-click `Dependencies`, then click `Add From...`, and select the assemblies.
+Open the project dropdown (green), right-click `Dependencies`, then click `Reference...`, then `Add From...`, and select the assemblies.
 
 ![Add Reference](Images/Project/Rider/Add-Reference.png)
 
