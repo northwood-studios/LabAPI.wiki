@@ -15,7 +15,7 @@ Choose the section below for your IDE or tool:
 Once the project is ready, you can begin [[writing your plugin | Writing-Your-First-Plugin]].
 
 > [!TIP]
-> See also: [why this SDK?]
+> See also: [why this SDK?](#sdk)
 
 # Dedicated Server
 
