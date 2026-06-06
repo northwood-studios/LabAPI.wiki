@@ -22,7 +22,7 @@ using DisplayKit.Elements;
 DisplayCanvas canvas = DisplayCanvas.Create();
 
 // Configure canvas properties
-canvas.DefaultVisibility = CanvasVisibility.Visible; // or Hidden
+canvas.DefaultVisibility = CanvasVisibility.Visible; // or Hidden, with Visible being default
 canvas.SortOrder = 10; // UI layering order
 
 // Set background color
@@ -39,9 +39,10 @@ canvas.Flex.Grow = 1f;
 ### Canvas Properties
 
 | Property | Type | Description |
-| --- | --- | --- |
+|----------|------|-------------|
 | `DefaultVisibility` | `CanvasVisibility` | Initial visibility (`Visible` or `Hidden`) |
 | `SortOrder` | `int?` | UI layering priority (higher = on top) |
+
 ---
 
 ## Adding Container Elements
@@ -59,7 +60,7 @@ container.Align.JustifyContent = Justify.Center;
 container.Align.AlignItems = Align.Center;
 
 // Add background and margin
-container.Background.Color = new Color(0.1f, 0.1f, 0.1f, 0.9f);
+container.Background.Color = new Color(0.5f, 0.5f, 0.5f, 0.9f);
 container.Spacing.MarginBottom = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginTop = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginLeft = new Length(20, LengthUnit.Pixel);

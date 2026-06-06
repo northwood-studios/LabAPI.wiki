@@ -71,26 +71,41 @@ canvas.DefaultVisibility = CanvasVisibility.Visible;
 ### Example: Server Announcement
 
 ```csharp
-public class AnnouncementSystem
+public partial class AnnouncementSystem : CustomEventsHandler
 {
-    private DisplayCanvas announcementCanvas;
+    private DisplayCanvas _announcementCanvas;
+    private DisplayText _announcementText;
 
-    public void OnWaitingForPlayers()
+    public override void OnServerWaitingForPlayers()
     {
-        announcementCanvas = DisplayCanvas.Create();
-        announcementCanvas.DefaultVisibility = CanvasVisibility.Hidden;
+        _announcementCanvas = DisplayCanvas.Create();
+        _announcementCanvas.DefaultVisibility = CanvasVisibility.Hidden;
 
         // ... setup UI elements ...
 
+        _announcementText = _announcementCanvas.AddText();
+
+        _announcementText.Text.Font = FontType.RobotoBold;
+        _announcementText.Text.FontSize = 32f;
+        _announcementText.Text.Color = Color.white;
+        _announcementText.Text.Align = TextAnchor.MiddleCenter;
+
+        _announcementText.Spacing.MarginBottom = 10f;
+
         // Global canvas - spawns to all players (current and future)
-        announcementCanvas.Spawn();
+        _announcementCanvas.Spawn();
     }
 
     public void ShowAnnouncement(string message)
     {
         // Update and show
-        announcementText.Value = message;
-        announcementCanvas.Show();
+        _announcementText.Content = message;
+        _announcementCanvas.Show();
+    }
+
+    public void HideAnnouncement()
+    {
+        _announcementCanvas.Hide();
     }
 }
 ```
@@ -120,11 +135,11 @@ canvas.Spawn(player);
 ### Example: Health Bar Per Player
 
 ```csharp
-public class HealthBarUI
+public class HealthBarUI : CustomEventsHandler
 {
-    private Dictionary<int, PlayerData> playerHealthBars = new Dictionary<int, PlayerData>();
+    private Dictionary<int, PlayerHealthData> playerHealthBars = new Dictionary<int, PlayerHealthData>();
 
-    public void OnPlayerJoined(int connectionId, float maxHealth)
+    public override void OnPlayerJoined(PlayerJoinedEventArgs ev)
     {
         // Create unique canvas for this player
         DisplayCanvas canvas = DisplayCanvas.Create();
@@ -133,44 +148,23 @@ public class HealthBarUI
         // ... setup health bar UI ...
 
         // Spawn only to this player
-        canvas.Spawn(connectionId);
+        canvas.Spawn(ev.Player);
 
-        playerHealthBars[connectionId] = new PlayerData
-        {
-            Canvas = canvas,
-            MaxHealth = maxHealth
-        };
+        playerHealthBars[ev.Player] = new PlayerHealthData(...);
     }
 
-    public void UpdatePlayerHealth(int connectionId, float newHealth)
+    public void UpdatePlayerHealth(Player player)
     {
         // Update only this player's health bar
-        if (playerHealthBars.TryGetValue(connectionId, out PlayerData data))
+        if (playerHealthBars.TryGetValue(player, out PlayerHealthData data))
         {
-            data.HealthText.Value = $"{newHealth:F0} / {data.MaxHealth:F0}";
+            data.HealthText.Content = $"{player.Health:F0} / {data.MaxHealth:F0}";
         }
     }
 }
 ```
 
-### Multiple Players
-
-Each player needs their own canvas instance:
-
-```csharp
-public void CreateUIForAllPlayers()
-{
-    foreach (ReferenceHub player in ReferenceHub.AllHubs)
-    {
-        // Create unique canvas for each player
-        DisplayCanvas individualCanvas = DisplayCanvas.Create();
-
-        // ... setup per-player content ...
-
-        individualCanvas.Spawn(player.connectionToClient.connectionId);
-    }
-}
-```
+Note: For a full example, see [Examples](DisplayKit-Examples) page.
 
 ---
 
@@ -196,33 +190,60 @@ canvas.SetVisibility(false); // Hide
 // Show to specific player
 canvas.Show(connectionId);
 canvas.Show(player);
+canvas.Show(referenceHub);
 
 // Hide from specific player
 canvas.Hide(connectionId);
 canvas.Hide(player);
+canvas.Hide(referenceHub);
 
 // Set visibility explicitly
-canvas.SetVisibility(connectionId, true);
-canvas.SetVisibility(connectionId, false);
+canvas.SetVisibility(player, true);
+canvas.SetVisibility(player, false);
 ```
 
 ### Example: Toggle Scoreboard
 
 ```csharp
-public class ScoreboardUI
+public class CanvasShowKeybind : CustomEventsHandler
 {
-    private DisplayCanvas scoreboardCanvas;
+    private const int KeybindId = 1;
 
-    public void OnTabKeyPressed(int connectionId)
+    private DisplayCanvas _scoreboardCanvas;
+
+    public override void OnServerWaitingForPlayers()
     {
-        // Show scoreboard to this player only
-        scoreboardCanvas.Show(connectionId);
+        ServerSpecificSettingsSync.DefinedSettings = new ServerSpecificSettingBase[]
+        {
+                new SSGroupHeader("Misc"),
+                new SSKeybindSetting(KeybindId, "Show canvas", KeyCode.Tab, hint: $"Show super cool canvas"),
+        };
+
+        ServerSpecificSettingsSync.SendToAll();
+
+        ServerSpecificSettingsSync.ServerOnSettingValueReceived += ProcessUserInput;
+
+
+        _scoreboardCanvas = DisplayCanvas.Create();
+        _scoreboardCanvas.DefaultVisibility = CanvasVisibility.Hidden;
+
+        // setup the scoreboard for your needs...
     }
 
-    public void OnTabKeyReleased(int connectionId)
+    private void ProcessUserInput(ReferenceHub sender, ServerSpecificSettingBase setting)
     {
-        // Hide scoreboard from this player only
-        scoreboardCanvas.Hide(connectionId);
+        switch (setting.SettingId)
+        {
+            case KeybindId when setting is SSKeybindSetting keybind:
+                {
+                    if (keybind.SyncIsPressed)
+                        _scoreboardCanvas.Show(sender);
+                    else
+                        _scoreboardCanvas.Hide(sender);
+                }
+                break;
+
+        }
     }
 }
 ```
@@ -278,25 +299,29 @@ public void SetupCanvasWithCallback()
 ### Global UI Template
 
 ```csharp
-public class GlobalTimerUI
+public class GlobalTimerUI : CustomEventsHandler
 {
-    private DisplayCanvas timerCanvas;
+    private DisplayCanvas _timerCanvas;
+    private DisplayText _timerText;
 
-    public void OnRoundStart()
+    public override void OnServerRoundStarted()
     {
-        timerCanvas = DisplayCanvas.Create();
-        timerCanvas.DefaultVisibility = CanvasVisibility.Visible;
+        _timerCanvas = DisplayCanvas.Create();
+        _timerCanvas.DefaultVisibility = CanvasVisibility.Visible;
 
         // ... setup timer UI ...
 
+        _timerText = _timerCanvas.AddText();
+        // setup the text...
+
         // Spawn to ALL players (current and future)
-        timerCanvas.Spawn();
+        _timerCanvas.Spawn();
     }
 
     public void UpdateTime(int secondsRemaining)
     {
         // Update affects ALL players simultaneously
-        timerText.Value = secondsRemaining.ToString();
+        _timerText.Content = secondsRemaining.ToString();
     }
 }
 ```
@@ -304,11 +329,11 @@ public class GlobalTimerUI
 ### Per-Player UI Template
 
 ```csharp
-public class RoleDisplayUI
+public class RoleDisplayUI : CustomEventsHandler
 {
-    private Dictionary<int, DisplayCanvas> playerCanvases = new Dictionary<int, DisplayCanvas>();
+    private Dictionary<Player, DisplayCanvas> _playerCanvases = new Dictionary<Player, DisplayCanvas>();
 
-    public void OnRoleAssigned(int connectionId, string roleName)
+    public override void OnPlayerJoined(PlayerJoinedEventArgs ev)
     {
         // Create canvas for this specific player
         DisplayCanvas canvas = DisplayCanvas.Create();
@@ -317,18 +342,18 @@ public class RoleDisplayUI
         // ... setup role display ...
 
         // Spawn ONLY to this player
-        canvas.Spawn(connectionId);
+        canvas.Spawn(ev.Player);
 
-        playerCanvases[connectionId] = canvas;
+        _playerCanvases[ev.Player] = canvas;
     }
 
-    public void OnPlayerDisconnect(int connectionId)
+    public override void OnPlayerLeft(PlayerLeftEventArgs ev)
     {
         // Clean up this player's canvas
-        if (playerCanvases.TryGetValue(connectionId, out DisplayCanvas canvas))
+        if (_playerCanvases.TryGetValue(ev.Player, out DisplayCanvas canvas))
         {
-            canvas.Despawn();
-            playerCanvases.Remove(connectionId);
+            canvas.Destroy();
+            _playerCanvases.Remove(ev.Player);
         }
     }
 }

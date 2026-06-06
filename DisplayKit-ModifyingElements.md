@@ -17,7 +17,7 @@ Simply assign new values to properties - changes automatically sync to clients:
 
 ```csharp
 // Change text content
-myText.Value = "Updated text";
+myText.Content = "Updated text";
 
 // Change color
 myElement.Background.Color = Color.red;
@@ -39,6 +39,11 @@ myElement.Position.Top = 100f;
 > Changes sync automatically - no manual update call needed.
 > Only modified properties are sent over the network (dirty tracking).
 
+
+> [!WARNING]
+> If you wish to change element only for specific player, please do NOT make fake sync messages, as much as think it is a good idea, it is not. 
+> You can create canvas for specific player(s), use this feature instead!
+
 ---
 
 ## Using Unity Style Types
@@ -52,7 +57,7 @@ DisplayKit uses Unity's style types for full flexibility:
 element.Size.Width = 300f;
 
 // Percentage
-element.Size.Width = Length.Percent(50f); // 50% of parent
+element.Size.Width = Length.Percent(50f); // 50% of parent, values from 0f - 100f
 
 // Explicit Length
 element.Size.Height = new Length(100, LengthUnit.Pixel);
@@ -62,7 +67,7 @@ element.Size.Height = new Length(100, LengthUnit.Pixel);
 
 ```csharp
 // Opacity
-element.Display.Opacity = 0.5f;
+element.Display.Opacity = 0.5f; // With 1f being fully opaque
 
 // Border width
 element.Border.Width = 2f;
@@ -103,7 +108,7 @@ public class TimerUI
 
     public void UpdateTimerText(float timeLeft)
     {
-        timerText.Value = $"Time: {timeLeft:F1}s";
+        timerText.Content = $"Time: {timeLeft:F1}s";
 
         // Change color when low
         if (timeLeft < 10f)
@@ -114,41 +119,23 @@ public class TimerUI
 }
 ```
 
-### Conditional Updates
-
-```csharp
-public void UpdateHealthBar(float healthPercent)
-{
-    // Update bar width
-    fillElement.Size.Width = Length.Percent(healthPercent * 100f);
-
-    // Update color based on value
-    if (healthPercent > 0.6f)
-        fillElement.Background.Color = Color.green;
-    else if (healthPercent > 0.3f)
-        fillElement.Background.Color = Color.yellow;
-    else
-        fillElement.Background.Color = Color.red;
-}
-```
-
 ### Text Content Updates
 
 ```csharp
 public void SetPlayerName(string name)
 {
-    nameText.Value = name;
+    nameText.Content = name;
 }
 
 public void SetScore(int score)
 {
-    scoreText.Value = $"Score: {score}";
+    scoreText.Content = $"Score: {score}";
 }
 
 public void SetMessage(string title, string message)
 {
-    titleText.Value = title;
-    messageText.Value = message;
+    titleText.Content = title;
+    messageText.Content = message;
 }
 ```
 
@@ -159,33 +146,23 @@ public void SetMessage(string title, string message)
 ### Toggle Visibility
 
 ```csharp
-public void ShowPanel()
-{
-    panelElement.Display.Display = DisplayStyle.Flex;
-}
+panelElement.Show();
 
-public void HidePanel()
-{
-    panelElement.Display.Display = DisplayStyle.None;
-}
+panelElement.Hide();
 ```
 
 ### Color Animation
 
 ```csharp
-public void FlashError()
+// MEC Coroutine
+public IEnumerable<float> FlashError()
 {
-    element.Background.Color = Color.red;
-
-    // Schedule reset (you need your own timing system)
-    ScheduleReset(() =>
-    {
-        element.Background.Color = Color.white;
-    }, 0.5f);
+    Element.Background.Color = Element.Background.Color.value + new Color(0.1f, 0, 0);
+    yield return Timing.WaitForOneFrame;
 }
 ```
 
-### Size Animation
+### Size
 
 ```csharp
 public void ExpandElement()
@@ -225,10 +202,10 @@ public void CenterOnScreen()
 ## Performance Tips
 
 > [!TIP]
-> **Only update when values change** - Don't set the same value repeatedly.
-> **Batch related updates** - Multiple property changes are automatically batched per frame.
-> **Avoid Update() loops** - Only call update methods when values actually change.
-> **Use visibility instead of despawning** - For temporary hiding, use `Display.Display` or canvas visibility methods.
+> **Only update when values change** - Don't set the same value repeatedly. We do not check for such cases, resulting in data being sent over the network.<br>
+> **Batch related updates** - Multiple property changes are automatically batched per frame.<br>
+> **Avoid Update() loops** - Only call update methods when values actually change.<br>
+> **Use visibility instead of despawning** - For temporary hiding, use `Display.Display` or canvas visibility methods.<br>
 
 ### Good Pattern
 
@@ -237,10 +214,10 @@ private int lastDisplayedScore = -1;
 
 public void UpdateScore(int newScore)
 {
-    // Only update if value changed
+    // Only update if value changed, there are no such checks internally
     if (newScore != lastDisplayedScore)
     {
-        scoreText.Value = newScore.ToString();
+        _scoreText.Value = newScore.ToString();
         lastDisplayedScore = newScore;
     }
 }
@@ -252,7 +229,7 @@ public void UpdateScore(int newScore)
 // Don't do this - updates every frame even when value hasn't changed
 public void OnUpdate(float deltaTime)
 {
-    scoreText.Value = currentScore.ToString();
+    _scoreText.Value = currentScore.ToString();
 }
 ```
 

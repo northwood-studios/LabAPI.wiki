@@ -1,6 +1,11 @@
 # DisplayKit Documentation
 
 **DisplayKit** is a network-synchronized UI framework for SCP: SL that allows server-side creation and management of UI elements displayed to clients.
+<br>
+This guide has been made in order to help developers with a quick start. 
+Our goal is to provide quick overview of features with focus on examples.
+<br>
+If you wish to learn more about the UI styling, check out [Unity's UI Toolkit](https://docs.unity3d.com/6000.4/Documentation/Manual/ui-systems/introduction-ui-toolkit.html), which this framework is built on.
 
 ## Features
 

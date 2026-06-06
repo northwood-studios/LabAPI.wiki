@@ -53,7 +53,7 @@ Root container for all UI elements.
 
 | Method | Description |
 |--------|-------------|
-| `Despawn()` | Remove canvas from all players and clean up |
+| `Destroy()` | Remove canvas from all players and clean up |
 
 #### Events
 
@@ -90,7 +90,7 @@ canvas.OnPlayerCanvasConstructed += (connection) =>
 };
 
 // Clean up
-canvas.Despawn();
+canvas.Destroy();
 ```
 
 ---
@@ -156,7 +156,7 @@ Text display element. Inherits all styling properties from `Element<Label>` plus
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `Value` | `string` | The text content to display |
+| `Content` | `string` | The text content to display |
 
 ### Methods
 
@@ -181,7 +181,7 @@ See [Style Properties - Text](DisplayKit-StyleProperties.md#text-textdata) for c
 DisplayText label = canvas.AddText("Hello World");
 
 // Update content
-label.Value = "Updated Text";
+label.Content = "Updated Text";
 
 // Style text
 label.Text.Font = FontType.RobotoBold;
