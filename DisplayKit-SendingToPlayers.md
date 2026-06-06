@@ -1,6 +1,6 @@
 # Sending to Players
 
-This guide covers how to spawn canvases to players and control their visibility.
+This guide covers how to spawn canvases on all (and specific!) players, as well as controlling their visibility.
 
 ## Table of Contents
 

@@ -19,8 +19,8 @@ A simple global welcome message shown to all players.
 
 ### In-Game Preview
 
+*Centered welcome message with shadow effect:*
 ![Welcome Message](Images/example1-welcome.png)
-*Centered welcome message with shadow effect*
 
 ```csharp
 using System;
@@ -249,7 +249,7 @@ public class HealthUI : CustomEventsHandler
                 hData.Update();
             }
 
-            yield return Timing.WaitForSeconds(0.5f);
+            yield return Timing.WaitForSeconds(0.1f);
         }
     }
 }
@@ -352,7 +352,7 @@ public class AnnouncementUI : CustomEventsHandler
 
     private IEnumerator<float> AnnouncementHandle(string message, float duration)
     {
-        _announcementText.Value = message;
+        _announcementText.Content = message;
         _canvas.Show();
 
         yield return Timing.WaitForSeconds(duration);
@@ -575,8 +575,8 @@ public class ScoreboardUI : CustomEventsHandler
         for (int i = 0; i < Entries.Count; i++)
         {
             ScoreboardEntry entry = Entries[i];
-            entry.Name.Value = $"{sorted[i].Player.Nickname}";
-            entry.Score.Value = $"{sorted[i].Score} xp";
+            entry.Name.Content = $"{sorted[i].Player.Nickname}";
+            entry.Score.Content = $"{sorted[i].Score} xp";
         }
     }
 }

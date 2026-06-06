@@ -35,14 +35,14 @@ myElement.Position.Top = 100f;
 ### Important Notes
 
 > [!IMPORTANT]
-> Changes only sync to players who have the canvas spawned.
-> Changes sync automatically - no manual update call needed.
-> Only modified properties are sent over the network (dirty tracking).
+> - Changes only synchronise to players who have the canvas spawned.
+> - Changes synchronise automatically - no manual update call needed.
+> - Only modified properties are sent over the network (dirty tracking).
 
 
 > [!WARNING]
-> If you wish to change element only for specific player, please do NOT make fake sync messages, as much as think it is a good idea, it is not. 
-> You can create canvas for specific player(s), use this feature instead!
+> If you wish to change an element only for a specific player, please do NOT make fake sync messages, as much as you think it is a good idea, it is not. 
+> You can create a canvas for specific player(s), use this feature instead!
 
 ---
 
@@ -203,7 +203,7 @@ public void CenterOnScreen()
 
 > [!TIP]
 > **Only update when values change** - Don't set the same value repeatedly. We do not check for such cases, resulting in data being sent over the network.<br>
-> **Batch related updates** - Multiple property changes are automatically batched per frame.<br>
+> **Batch-related updates** - Multiple property changes are automatically batched per frame.<br>
 > **Avoid Update() loops** - Only call update methods when values actually change.<br>
 > **Use visibility instead of despawning** - For temporary hiding, use `Display.Display` or canvas visibility methods.<br>
 
@@ -217,7 +217,7 @@ public void UpdateScore(int newScore)
     // Only update if value changed, there are no such checks internally
     if (newScore != lastDisplayedScore)
     {
-        _scoreText.Value = newScore.ToString();
+        scoreText.Content = newScore.ToString();
         lastDisplayedScore = newScore;
     }
 }
@@ -229,7 +229,7 @@ public void UpdateScore(int newScore)
 // Don't do this - updates every frame even when value hasn't changed
 public void OnUpdate(float deltaTime)
 {
-    _scoreText.Value = currentScore.ToString();
+    scoreText.Content = currentScore.ToString();
 }
 ```
 

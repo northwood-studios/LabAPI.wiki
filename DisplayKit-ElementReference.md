@@ -53,7 +53,7 @@ Root container for all UI elements.
 
 | Method | Description |
 |--------|-------------|
-| `Destroy()` | Remove canvas from all players and clean up |
+| `Destroy()` | Destroy canvas from all players and clean up |
 
 #### Events
 
@@ -235,19 +235,16 @@ DisplayCanvas root = element.Root;
 DisplayElement child = parent.AddElement();
 
 // Check loaded state
-if (element.IsLoaded)
+if (child.IsLoaded)
 {
     // Element is ready
 }
 
 // Check for pending changes
-if (element.HasChanges)
+if (child.HasChanges)
 {
     // Changes will be synced this frame
 }
-
-// Access wrapped Unity element
-VisualElement unityElement = element.BaseElement;
 ```
 
 ---
