@@ -47,6 +47,8 @@ canvas.Flex.Grow = 1f;
 | `DefaultVisibility` | `CanvasVisibility` | Initial visibility (`Visible` or `Hidden`) |
 | `SortOrder` | `int?` | UI layering priority (higher = on top) |
 
+See [Style Properties](DisplayKit-StyleProperties#text-textdata) for all styling options.
+
 ---
 
 ## Adding Container Elements
@@ -78,6 +80,8 @@ container.Spacing.MarginRight = new Length(20, LengthUnit.Pixel);
 | --- | --- | --- |
 | `AddElement()` | `DisplayElement` | Add a child container element |
 | `AddText(string text)` | `DisplayText` | Add a child text element |
+
+See [Style Properties](DisplayKit-StyleProperties#text-textdata) for all styling options.
 
 ---
 
