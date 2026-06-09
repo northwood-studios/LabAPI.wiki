@@ -8,8 +8,6 @@ Practical code examples for common DisplayKit use cases.
 - [Player Health Bar (Per-Player)](#example-2-player-health-bar-per-player)
 - [Global Server Announcements](#example-3-global-server-announcements)
 - [Scoreboard (Toggle Visibility)](#example-4-scoreboard-toggle-visibility)
-- [Round Countdown Timer (Global)](#example-5-round-countdown-timer-global)
-- [Per-Player Role Display](#example-6-per-player-role-display)
 
 ---
 
@@ -287,30 +285,6 @@ public class AnnouncementUI : CustomEventsHandler
     /// <inheritdoc />
     public override void OnServerWaitingForPlayers()
     {
-        base.OnServerWaitingForPlayers();
-    }
-
-    /// <inheritdoc />
-    public override void OnPlayerJoined(PlayerJoinedEventArgs ev)
-    {
-        ShowAnnouncement($"Player {ev.Player.Nickname} has joined the game!");
-    }
-
-    /// <inheritdoc />
-    public override void OnServerRoundStarted()
-    {
-        ShowAnnouncement($"Round started!");
-    }
-
-    /// <inheritdoc />
-    public override void OnServerRoundEnded(RoundEndedEventArgs ev)
-    {
-        _canvas?.Destroy();
-        _canvas = null;
-    }
-
-    private void OnWaitingForPlayers()
-    {
         _canvas = DisplayCanvas.Create();
         _canvas.DefaultVisibility = CanvasVisibility.Hidden;
         _canvas.SortOrder = 200;
@@ -336,6 +310,25 @@ public class AnnouncementUI : CustomEventsHandler
         _announcementText.Text.Align = TextAnchor.MiddleCenter;
 
         _canvas.Spawn();
+    }
+
+    /// <inheritdoc />
+    public override void OnPlayerJoined(PlayerJoinedEventArgs ev)
+    {
+        ShowAnnouncement($"Player {ev.Player.Nickname} has joined the game!");
+    }
+
+    /// <inheritdoc />
+    public override void OnServerRoundStarted()
+    {
+        ShowAnnouncement($"Round started!");
+    }
+
+    /// <inheritdoc />
+    public override void OnServerRoundEnded(RoundEndedEventArgs ev)
+    {
+        _canvas?.Destroy();
+        _canvas = null;
     }
 
     private void ShowAnnouncement(string message, float duration = 5f)
