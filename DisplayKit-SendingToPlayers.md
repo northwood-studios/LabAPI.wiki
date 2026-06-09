@@ -22,7 +22,7 @@ This guide covers how to spawn canvases for all (or specific) players, as well a
 ```csharp
 // Per-player canvas - each player gets their own
 DisplayCanvas playerCanvas = DisplayCanvas.Create();
-playerCanvas.Spawn(playerConnectionId);
+playerCanvas.Spawn(player);
 ```
 
 ## Global Canvases
@@ -61,9 +61,6 @@ When using `canvas.Spawn()` without parameters:
 ```csharp
 // Spawn to all current AND future players (global canvas)
 canvas.Spawn();
-
-// Canvas will be visible by default based on DefaultVisibility
-canvas.DefaultVisibility = CanvasVisibility.Visible;
 ```
 
 ## Example: Server Announcement
@@ -71,24 +68,24 @@ canvas.DefaultVisibility = CanvasVisibility.Visible;
 ```csharp
 public class AnnouncementSystem
 {
-    private DisplayCanvas announcementCanvas;
+    private DisplayCanvas _announcementCanvas;
 
     public void OnWaitingForPlayers()
     {
-        announcementCanvas = DisplayCanvas.Create();
-        announcementCanvas.DefaultVisibility = CanvasVisibility.Hidden;
+        _announcementCanvas = DisplayCanvas.Create();
+        _announcementCanvas.DefaultVisibility = CanvasVisibility.Hidden;
 
         // ... setup UI elements ...
 
         // Global canvas - spawns to all players (current and future)
-        announcementCanvas.Spawn();
+        _announcementCanvas.Spawn();
     }
 
     public void ShowAnnouncement(string message)
     {
         // Update and show
-        announcementText.Value = message;
-        announcementCanvas.Show();
+        _announcementText.Value = message;
+        _announcementCanvas.Show();
     }
 }
 ```
@@ -100,45 +97,61 @@ public class AnnouncementSystem
 ## Per-Player Canvas
 
 ```csharp
-// Spawn to specific player by connection ID (per-player canvas)
+// Spawn to a specific player using the extension method
+Player player = ...;
+canvas.Spawn(player); // using LabApi.Features.Extensions.DisplayKit;
+
+// Spawn to a specific player by connection ID (per-player canvas)
 canvas.Spawn(connectionId);
 
-// Spawn to specific player by ReferenceHub
-ReferenceHub player = ...;
-canvas.Spawn(player);
+// Spawn to a specific player by ReferenceHub
+ReferenceHub hub = ...;
+canvas.Spawn(hub);
 ```
 
 ## Example: Health Bar Per Player
 
-[//]: # (TODO: use LabAPI wrapper)
-
 ```csharp
 public class HealthBarUI
 {
-    private Dictionary<int, PlayerData> playerHealthBars = new Dictionary<int, PlayerData>();
+    // alternative approach: custom data store
+    private readonly Dictionary<Player, PlayerData> _playerHealthBars = [];
+    
+    public void OnWaitingForPlayers()
+    {
+        _playerHealthBars.Clear();
+    }
 
-    public void OnPlayerJoined(int connectionId, float maxHealth)
+    public void OnPlayerRoleChanged(Player player, float maxHealth)
     {
         // Create unique canvas for this player
         DisplayCanvas canvas = DisplayCanvas.Create();
-        canvas.DefaultVisibility = CanvasVisibility.Visible;
 
         // ... setup health bar UI ...
 
         // Spawn only to this player
-        canvas.Spawn(connectionId);
+        canvas.Spawn(player);
 
-        playerHealthBars[connectionId] = new PlayerData
+        _playerHealthBars[player] = new PlayerData
         {
             Canvas = canvas,
             MaxHealth = maxHealth
         };
     }
 
-    public void UpdatePlayerHealth(int connectionId, float newHealth)
+    public void OnPlayerLeft(Player player)
+    {
+        // Clean up this player's canvas
+        if (_playerHealthBars.Remove(player, out PlayerData data))
+        {
+            data.Canvas.Destroy();
+        }
+    }
+
+    public void UpdatePlayerHealth(Player player, float newHealth)
     {
         // Update only this player's health bar
-        if (playerHealthBars.TryGetValue(connectionId, out PlayerData data))
+        if (_playerHealthBars.TryGetValue(player, out PlayerData data))
         {
             data.HealthText.Value = $"{newHealth:F0} / {data.MaxHealth:F0}";
         }
@@ -150,19 +163,17 @@ public class HealthBarUI
 
 Each player needs their own canvas instance:
 
-[//]: # (TODO: use LabAPI wrapper)
-
 ```csharp
 public void CreateUIForAllPlayers()
 {
-    foreach (ReferenceHub player in ReferenceHub.AllHubs)
+    foreach (Player player in Player.ReadyList)
     {
         // Create unique canvas for each player
         DisplayCanvas individualCanvas = DisplayCanvas.Create();
 
         // ... setup per-player content ...
 
-        individualCanvas.Spawn(player.connectionToClient.connectionId);
+        individualCanvas.Spawn(player);
     }
 }
 ```
@@ -201,23 +212,21 @@ canvas.SetVisibility(player, false);
 
 ## Example: Toggle Scoreboard
 
-[//]: # (TODO: use LabAPI wrapper)
-
 ```csharp
 public class ScoreboardUI
 {
-    private DisplayCanvas scoreboardCanvas;
+    private DisplayCanvas _scoreboardCanvas;
 
-    public void OnTabKeyPressed(int connectionId)
+    public void OnTabKeyPressed(Player player)
     {
         // Show scoreboard to this player only
-        scoreboardCanvas.Show(connectionId);
+        _scoreboardCanvas.Show(player);
     }
 
-    public void OnTabKeyReleased(int connectionId)
+    public void OnTabKeyReleased(Player player)
     {
         // Hide scoreboard from this player only
-        scoreboardCanvas.Hide(connectionId);
+        _scoreboardCanvas.Hide(player);
     }
 }
 ```
@@ -292,41 +301,42 @@ public class GlobalTimerUI
     public void UpdateTime(int secondsRemaining)
     {
         // Update affects ALL players simultaneously
-        timerText.Value = secondsRemaining.ToString();
+        _timerText.Value = secondsRemaining.ToString();
     }
 }
 ```
 
 ## Per-Player UI Template
 
-[//]: # (TODO: use LabAPI wrapper)
-
 ```csharp
 public class RoleDisplayUI
 {
-    private Dictionary<int, DisplayCanvas> playerCanvases = new Dictionary<int, DisplayCanvas>();
+    private readonly Dictionary<Player, DisplayCanvas> _playerCanvases = [];
 
-    public void OnRoleAssigned(int connectionId, string roleName)
+    public void OnWaitingForPlayers()
+    {
+        _playerCanvases.Clear();
+    }
+
+    public void OnRoleAssigned(Player, string roleName)
     {
         // Create canvas for this specific player
         DisplayCanvas canvas = DisplayCanvas.Create();
-        canvas.DefaultVisibility = CanvasVisibility.Visible;
 
         // ... setup role display ...
 
         // Spawn ONLY to this player
-        canvas.Spawn(connectionId);
+        canvas.Spawn(player);
 
-        playerCanvases[connectionId] = canvas;
+        _playerCanvases[player] = canvas;
     }
 
-    public void OnPlayerDisconnect(int connectionId)
+    public void OnPlayerLeft(Player player)
     {
         // Clean up this player's canvas
-        if (playerCanvases.TryGetValue(connectionId, out DisplayCanvas canvas))
+        if (_playerCanvases.Remove(player, out DisplayCanvas canvas))
         {
             canvas.Destroy();
-            playerCanvases.Remove(connectionId);
         }
     }
 }
