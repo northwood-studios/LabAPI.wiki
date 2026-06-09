@@ -4,6 +4,9 @@ This guide covers some common approaches for creating DisplayKit elements.
 
 For more customization, see the [[element reference | DisplayKit-ElementReference]]
 
+> [!IMPORTANT]
+> You will have to add a reference to `UnityEngine.UIElementsModule` and `UnityEngine.TextRenderingModule` to use certain properties.
+
 # Table of Contents
 
 - [Creating a Canvas](#creating-a-canvas)
@@ -29,6 +32,7 @@ using UnityEngine;
 DisplayCanvas canvas = DisplayCanvas.Create();
 
 // Configure canvas properties
+// Canvases are visible by default (if spawned)
 // canvas.DefaultVisibility = CanvasVisibility.Hidden;
 canvas.SortOrder = 10; // UI layering order
 
@@ -61,6 +65,8 @@ canvas.Flex.Grow = 1f;
 | `DefaultVisibility` | `CanvasVisibility` | Initial visibility (`Visible` or `Hidden`) |
 | `SortOrder`         | `int?`             | UI layering priority (higher = on top)     |
 
+See [Style Properties](DisplayKit-StyleProperties#text-textdata) for all styling options.
+
 # Adding Container Elements
 
 Container elements (`DisplayElement`) can hold other elements and are used for layout organization.
@@ -80,7 +86,7 @@ container.Align.JustifyContent = Justify.Center;
 container.Align.AlignItems = Align.Center;
 
 // Add background and margin
-container.Background.Color = new Color(0.1f, 0.1f, 0.1f, 0.9f);
+container.Background.Color = new Color(0.5f, 0.5f, 0.5f, 0.9f);
 container.Spacing.MarginBottom = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginTop = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginLeft = new Length(20, LengthUnit.Pixel);
@@ -104,6 +110,8 @@ container.Spacing.MarginRight = new Length(20, LengthUnit.Pixel);
 |------------------------|------------------|-------------------------------|
 | `AddElement()`         | `DisplayElement` | Add a child container element |
 | `AddText(string text)` | `DisplayText`    | Add a child text element      |
+
+See [Style Properties](DisplayKit-StyleProperties#text-textdata) for all styling options.
 
 ---
 

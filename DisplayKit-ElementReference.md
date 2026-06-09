@@ -156,7 +156,7 @@ Text display element. Inherits all styling properties from `Element<Label>` plus
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `Value` | `string` | The text content to display |
+| `Content` | `string` | The text content to display |
 
 ### Methods
 
@@ -235,19 +235,16 @@ DisplayCanvas root = element.Root;
 DisplayElement child = parent.AddElement();
 
 // Check loaded state
-if (element.IsLoaded)
+if (child.IsLoaded)
 {
     // Element is ready
 }
 
 // Check for pending changes
-if (element.HasChanges)
+if (child.HasChanges)
 {
     // Changes will be synced this frame
 }
-
-// Access wrapped Unity element
-VisualElement unityElement = element.BaseElement;
 ```
 
 ---
