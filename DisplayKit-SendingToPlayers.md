@@ -56,14 +56,13 @@ When using `canvas.Spawn()` without parameters:
 
 # Spawning to All Players
 
-## Global Canvas (All Players)
-
 ```csharp
 // Spawn to all current AND future players (global canvas)
 canvas.Spawn();
 ```
 
-## Example: Server Announcement
+<details>
+<summary>Example: Server Announcement</summary>
 
 ```csharp
 public class AnnouncementSystem
@@ -90,11 +89,11 @@ public class AnnouncementSystem
 }
 ```
 
+</details>
+
 ---
 
 # Spawning to Specific Players
-
-## Per-Player Canvas
 
 ```csharp
 // Spawn to a specific player using the extension method
@@ -109,7 +108,8 @@ ReferenceHub hub = ...;
 canvas.Spawn(hub);
 ```
 
-## Example: Health Bar Per Player
+<details>
+<summary>Example: Health Bar Per Player</summary>
 
 ```csharp
 public class HealthBarUI
@@ -159,9 +159,12 @@ public class HealthBarUI
 }
 ```
 
-## Multiple Players
+</details>
 
-Each player needs their own canvas instance:
+<details>
+<summary>Multiple Players</summary>
+
+If each player needs their own canvas instance:
 
 ```csharp
 public void CreateUIForAllPlayers()
@@ -178,11 +181,14 @@ public void CreateUIForAllPlayers()
 }
 ```
 
+</details>
+
 ---
 
 # Visibility Control
 
-## Show/Hide for All Observers
+<details>
+<summary>Show/Hide for All Observers</summary>
 
 ```csharp
 // Show canvas to all observers
@@ -196,7 +202,10 @@ canvas.SetVisibility(true);  // Show
 canvas.SetVisibility(false); // Hide
 ```
 
-## Show/Hide for Specific Player
+</details>
+
+<details>
+<summary>Show/Hide for Specific Player</summary>
 
 ```csharp
 // Show to specific player
@@ -210,7 +219,23 @@ canvas.SetVisibility(player, true);
 canvas.SetVisibility(player, false);
 ```
 
-## Example: Toggle Scoreboard
+</details>
+
+<details>
+<summary>Default Visibility</summary>
+
+```csharp
+// Canvas starts visible when constructed (default behavior)
+canvas.DefaultVisibility = CanvasVisibility.Visible;
+
+// Canvas starts hidden when constructed
+canvas.DefaultVisibility = CanvasVisibility.Hidden;
+```
+
+</details>
+
+<details>
+<summary>Example: Toggle Scoreboard</summary>
 
 ```csharp
 public class ScoreboardUI
@@ -231,15 +256,7 @@ public class ScoreboardUI
 }
 ```
 
-## Default Visibility
-
-```csharp
-// Canvas starts visible when constructed (default behavior)
-canvas.DefaultVisibility = CanvasVisibility.Visible;
-
-// Canvas starts hidden when constructed
-canvas.DefaultVisibility = CanvasVisibility.Hidden;
-```
+</details>
 
 ---
 
@@ -247,7 +264,8 @@ canvas.DefaultVisibility = CanvasVisibility.Hidden;
 
 [//]: # (TODO: rather inconvenient, maybe add a LabAPI event fired for all canvases, or per instance with Action<Player>)
 
-## OnPlayerCanvasConstructed
+<details>
+<summary>OnPlayerCanvasConstructed</summary>
 
 Called when a player successfully receives and constructs the canvas:
 
@@ -260,7 +278,12 @@ canvas.OnPlayerCanvasConstructed += (connection) =>
 };
 ```
 
-## Example Usage
+</details>
+
+<details>
+<summary>Example Usage</summary>
+
+[//]: # (TODO: why not just send the data before spawning?)
 
 ```csharp
 public void SetupCanvasWithCallback()
@@ -277,11 +300,14 @@ public void SetupCanvasWithCallback()
 }
 ```
 
+</details>
+
 ---
 
 # Common Patterns
 
-## Global UI Template
+<details>
+<summary>Global UI Template</summary>
 
 ```csharp
 public class GlobalTimerUI
@@ -306,7 +332,10 @@ public class GlobalTimerUI
 }
 ```
 
-## Per-Player UI Template
+</details>
+
+<details>
+<summary>Per-Player UI Template</summary>
 
 ```csharp
 public class RoleDisplayUI
@@ -341,6 +370,8 @@ public class RoleDisplayUI
     }
 }
 ```
+
+</details>
 
 ---
 
