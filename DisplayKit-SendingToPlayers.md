@@ -14,9 +14,6 @@ This guide covers how to spawn canvases for all (or specific) players, as well a
 
 # Understanding Canvas Scope
 
-> [!IMPORTANT]
-> DisplayKit canvases can be either per-player or global. Understanding the difference is crucial.
-
 ## Per-Player Canvases
 
 ```csharp
@@ -24,6 +21,9 @@ This guide covers how to spawn canvases for all (or specific) players, as well a
 DisplayCanvas playerCanvas = DisplayCanvas.Create();
 playerCanvas.Spawn(player);
 ```
+
+> [!IMPORTANT]
+> Make sure to `Destroy` per-player canvases when the player leaves.
 
 ## Global Canvases
 
