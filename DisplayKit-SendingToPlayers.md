@@ -260,40 +260,6 @@ canvas.DefaultVisibility = CanvasVisibility.Hidden;
 
 ---
 
-## Canvas Events
-
-### OnPlayerCanvasConstructed
-
-Called when a player successfully receives and constructs the canvas:
-
-```csharp
-canvas.OnPlayerCanvasConstructed += (connection) =>
-{
-    // Called when a player's canvas is ready
-    // Useful for initialization tasks
-    Debug.Log($"Canvas {canvas.Id} constructed for player {connection.connectionId}");
-};
-```
-
-### Example Usage
-
-```csharp
-public void SetupCanvasWithCallback()
-{
-   DisplayCanvas canvas = DisplayCanvas.Create();
-
-    canvas.OnPlayerCanvasConstructed += (connection) =>
-    {
-        // Send initial data to player once their canvas is ready
-        SendPlayerData(connection.connectionId);
-    };
-
-    canvas.Spawn();
-}
-```
-
----
-
 ## Common Patterns
 
 ### Global UI Template

@@ -95,14 +95,13 @@ Individual health bars for each player.
 *Health bar at critical level (red)*
 
 ```csharp
-using System;
-using System.Collections.Generic;
 using DisplayKit.Elements;
 using DisplayKit.Enums;
 using LabApi.Events.Arguments.PlayerEvents;
-using LabApi.Events.Handlers;
+using LabApi.Events.CustomHandlers;
 using LabApi.Features.Wrappers;
 using MEC;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -111,7 +110,7 @@ public class HealthUI : CustomEventsHandler
     /// <summary>
     /// Private class for handling data. Private just for the example simplicity.
     /// </summary>
-    private class PlayerHealthData
+    public class PlayerHealthData
     {
         /// <summary>
         /// Creates a new canvas for specified player.
@@ -120,18 +119,20 @@ public class HealthUI : CustomEventsHandler
         {
             DisplayCanvas canvas = DisplayCanvas.Create();
 
-            canvas.DefaultVisibility = CanvasVisibility.Visible;
             canvas.SortOrder = 100;
-            canvas.Flex.Grow = 1f;
-            canvas.Background.Color = new Color(0, 0, 0, 0.7f);
+            canvas.Align.AlignItems = Align.Center;
+            canvas.Position.Top = 20;
+            canvas.Size.Width = Length.Percent(100); // height stays automatic
+
+            DisplayText text = canvas.AddText($"{player.Health} / {player.MaxHealth}");
+            text.Text.Font = FontType.RobotoBold;
+            text.Text.FontSize = 18f;
+            text.Text.Color = Color.white;
 
             DisplayElement background = canvas.AddElement();
-            background.Position.Position = Position.Absolute;
-            background.Position.Top = 50f;
-            background.Position.Left = Length.Percent(50f);
+            background.Position.Top = 10;
             background.Size.Width = 400f;
             background.Size.Height = 30f;
-            background.Transform.Translate = new Translate(new Length(-200), new Length(-0));
             background.Background.Color = new Color(0.2f, 0.2f, 0.2f);
             background.Border.Color = Color.white;
             background.Border.Width = 2f;
@@ -140,15 +141,7 @@ public class HealthUI : CustomEventsHandler
             DisplayElement fill = background.AddElement();
             fill.Flex.Grow = 1f;
             fill.Background.Color = Color.green;
-
-            DisplayText text = background.AddText($"{player.Health} / {player.MaxHealth}");
-            text.Text.Font = FontType.RobotoBold;
-            text.Text.FontSize = 18f;
-            text.Text.Color = Color.white;
-            text.Position.Position = Position.Absolute;
-            text.Position.Top = Length.Percent(50f);
-            text.Position.Left = Length.Percent(50f);
-            text.Transform.Translate = new Translate(new Length(-50), new Length(-50));
+            fill.Border.Radius = 2.5f;
 
             canvas.Spawn(player);
 
@@ -176,9 +169,9 @@ public class HealthUI : CustomEventsHandler
 
         public bool NeedsUpdate() => CurrentHealth != Player.Health || CurrentMaxHealth != Player.MaxHealth;
 
-        public void Update(float old, float newVal)
+        public void Update()
         {
-            CurrentHealth = newVal;
+            CurrentHealth = Player.Health;
             CurrentMaxHealth = Player.MaxHealth;
 
             HealthText.Content = $"{CurrentHealth:F0} / {CurrentMaxHealth:F0}";
@@ -234,6 +227,7 @@ public class HealthUI : CustomEventsHandler
         PlayerHealths.Remove(ev.Player);
     }
 
+    /// There are multiple ways to do this, you can also subscrive to HealthStat's OnValueChanged event for example
     private IEnumerator<float> UpdateLoop()
     {
         while (true)
@@ -265,13 +259,13 @@ Server-wide announcements that all players see.
 *Server announcement banner shown to all players*
 
 ```csharp
-using System;
-using System.Collections.Generic;
 using DisplayKit.Elements;
 using DisplayKit.Enums;
 using LabApi.Events.Arguments.PlayerEvents;
-using LabApi.Events.Handlers;
+using LabApi.Events.Arguments.ServerEvents;
+using LabApi.Events.CustomHandlers;
 using MEC;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -367,15 +361,15 @@ Global scoreboard.
 *Scoreboard shown*
 
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using DisplayKit.Elements;
 using DisplayKit.Enums;
 using LabApi.Events.Arguments.PlayerEvents;
-using LabApi.Events.Handlers;
+using LabApi.Events.CustomHandlers;
 using LabApi.Features.Wrappers;
 using MEC;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -535,7 +529,7 @@ public class ScoreboardUI : CustomEventsHandler
 
         Scores.Remove(ev.Player);
 
-        Entries.RemoveAll(x => x.Name.Value == ev.Player.Nickname);
+        Entries.RemoveAll(x => x.Name.Content == ev.Player.Nickname);
         UpdateEntries();
     }
 
@@ -573,7 +567,6 @@ public class ScoreboardUI : CustomEventsHandler
         }
     }
 }
-
 ```
 
 ---
