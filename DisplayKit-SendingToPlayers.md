@@ -260,50 +260,6 @@ public class ScoreboardUI
 
 ---
 
-# Canvas Events
-
-[//]: # (TODO: rather inconvenient, maybe add a LabAPI event fired for all canvases, or per instance with Action<Player>)
-
-<details>
-<summary>OnPlayerCanvasConstructed</summary>
-
-Called when a player successfully receives and constructs the canvas:
-
-```csharp
-canvas.OnPlayerCanvasConstructed += (connection) =>
-{
-    // Called when a player's canvas is ready
-    // Useful for initialization tasks
-    Debug.Log($"Canvas {canvas.Id} constructed for player {connection.connectionId}");
-};
-```
-
-</details>
-
-<details>
-<summary>Example Usage</summary>
-
-[//]: # (TODO: why not just send the data before spawning?)
-
-```csharp
-public void SetupCanvasWithCallback()
-{
-   DisplayCanvas canvas = DisplayCanvas.Create();
-
-    canvas.OnPlayerCanvasConstructed += (connection) =>
-    {
-        // Send initial data to player once their canvas is ready
-        SendPlayerData(connection.connectionId);
-    };
-
-    canvas.Spawn();
-}
-```
-
-</details>
-
----
-
 # Common Patterns
 
 <details>
