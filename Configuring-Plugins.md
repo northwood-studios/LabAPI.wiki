@@ -16,19 +16,18 @@ Even if a plugin does not include any configs by default, a ``properties.yml`` c
 ## Config Format
 Configs are `.yml` (**YAML**) files, which means everything you do inside the config file must be in a valid YAML format.
 
-Otherwise the config will not work, and an error will appear in the console. 
+Otherwise, the config will not work, and an error will appear in the console. 
 
 > [!TIP]
-> We recommend using 3rd-party websites such as [JsonFormatter's YAML Validator](https://jsonformatter.org/yaml-validator) to verify if your file follows the right formatting.
->
-> Specially if you are editing large config files with possibly complex features such as arrays, lists, or even strings. 
+> We recommend using 3rd-party websites such as [JsonFormatter's YAML Validator](https://jsonformatter.org/yaml-validator) to verify if your file follows the right formatting,
+> especially if you are editing large config files with possibly complex features such as arrays, lists, or even strings. 
 
 ## Resolving Failures
 
 If a config fails to load, the plugin may fail to load or the plugin will use the default values for the config. 
 
 Here is an example of what it looks like on the Server console:
-![alt text](Images/Configs-Error.png)
+![Configuration Error](Images/Configs-Error.png)
 
 Here we will teach you how to read this nerd-y block of text:
 - You may notice that a location is printed in this error message, in this case: `YamlDotNet.Core.YamlException: (Line: 1, Col: 1, Idx: 0) - (Line: 1, Col: 7, Idx: 6): Exception during deserialization`.

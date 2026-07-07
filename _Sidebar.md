@@ -1,30 +1,38 @@
 # Table of contents
 
-* [⚡ LabAPI (Home)](https://github.com/northwood-studios/LabAPI/wiki/Home)
+* [[⚡ LabAPI (Home) | Home]]
 
 ## GUIDES
 
-* [🧩 Installing Plugins](https://github.com/northwood-studios/LabAPI/wiki/Installing-Plugins)
-* [⬆️ Updating Plugins](https://github.com/northwood-studios/LabAPI/wiki/Updating-Plugins)
-* [⚙️ Configuring Plugins](https://github.com/northwood-studios/LabAPI/wiki/Configuring-Plugins)
+* [[🧩 Installing Plugins | Installing-Plugins]]
+* [[⬆️ Updating Plugins | Updating-Plugins]]
+* [[⚙️ Configuring Plugins | Configuring-Plugins]]
 
-## Development
+# Development
 
-* Making Plugins
-  * [❔ Creating the Project](https://github.com/northwood-studios/LabAPI/wiki/Creating-the-Project)
-  * [👀 Writing Your First Plugin](https://github.com/northwood-studios/LabAPI/wiki/Writing-Your-First-Plugin)
-  * ⚙️ Adding Configurations
-    * [⚙️ Simple Plugin Configuration (P1)](https://github.com/northwood-studios/LabAPI/wiki/Adding-Configurations-(P1))
-    * [⚙️ Simple Plugin Configuration (P2)](https://github.com/northwood-studios/LabAPI/wiki/Adding-Configurations-(P2))
-    * [⚙️ Advanced Configurations](https://github.com/northwood-studios/LabAPI/wiki/Advanced-Configurations)
-  * ⚡ Using Events
-    * [⚡ C# Events (P1)](https://github.com/northwood-studios/LabAPI/wiki/Using-C%23-Events-(P1))
-    * [⚡ C# Events (P2)](https://github.com/northwood-studios/LabAPI/wiki/Using-C%23-Events-(P2))
-    * [⚡ Custom Event Handlers](https://github.com/northwood-studios/LabAPI/wiki/Using-Custom-Event-Handlers)
-* Features
-  * [📄 Logger](https://github.com/northwood-studios/LabAPI/wiki/Logger)
-  * [🍀 Permissions](https://github.com/northwood-studios/LabAPI/wiki/Permissions)
-    * [💿 Custom Provider](https://github.com/northwood-studios/LabAPI/wiki/Custom-Provider)
-* Guides
-  * [⌛ M.E.C.](https://github.com/northwood-studios/LabAPI/wiki/M.E.C.)
-  * [❗ Commands](https://github.com/northwood-studios/LabAPI/wiki/Commands)
+## Making Plugins
+* [[Creating the Project | Creating-the-Project]]
+* [[Writing Your First Plugin | Writing-Your-First-Plugin]]
+## ⚙️ Adding Configurations
+* [[Simple Plugin Configuration (P1) | Adding-Configurations-(P1)]]
+* [[Simple Plugin Configuration (P2) | Adding-Configurations-(P2)]]
+* [[Advanced Configurations | Advanced-Configurations]]
+## ⚡ Using Events
+* [[C# Events (P1) | Using-C#-Events-(P1)]]
+* [[C# Events (P2) | Using-C#-Events-(P2)]]
+* [[Custom Event Handlers | Using-Custom-Event-Handlers]]
+## 🧩 Features
+* [[Logger | Logger]]
+* [[Permissions | Permissions]]
+   * [[Custom Provider | Custom-Provider]]
+## Guides
+* [[⌛ M.E.C. | M.E.C.]]
+* [[❗ Commands | Commands]]
+* [[🖵 DisplayKit | DisplayKit]]
+   * [[Creating Elements | DisplayKit-CreatingElements]]
+   * [[Modifying Elements | DisplayKit-ModifyingElements]]
+   * [[Deleting Elements | DisplayKit-DeletingElements]]
+   * [[Data Transfer To Client | DisplayKit-SendingToPlayers]]
+   * [[Elements Reference | DisplayKit-ElementReference]]
+   * [[Style Properties | DisplayKit-StyleProperties]]
+   * [[Examples | DisplayKit-Examples]]

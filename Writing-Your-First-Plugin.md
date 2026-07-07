@@ -27,8 +27,6 @@ You can override the `Plugin::Enable()` method to make your entry point:
 
 ```csharp
 {
-    public override string Name { get; } = "MyPlugin";
-    
     public override void Enable()
     {
         // This will run when the plugin loads!
@@ -43,18 +41,14 @@ You can override the `Plugin::Disable()` method to make your exit point:
 ```csharp
 public class MyFirstPlugin : Plugin
 {
-    public static ConnectionProvider Connector = new ConnectionProvider();
-    
     public override void Enable()
     {
-        Connector.Start();
+        Logger.Info("Hello World!");
     }
     
     public override void Disable()
     {
-        // Here we can release all the garbage we have
-        // Which is really helpful to avoid memory leaks!
-        Connector.Stop();
+         Logger.Info("Goodbye World ):");
     }
 }
 ```
@@ -71,7 +65,3 @@ public override LoadPriority Priority { get; } = LoadPriority.High;
 ```
 
 It can also be useful for some plugins that serve as libraries for other plugins, such as custom permissions systems, etc.
-
-[^1]: The properties that we just saw!
-
-[^2]: This doesn't exist, it is just an example where OnUnloaded may result useful.
