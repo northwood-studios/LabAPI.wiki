@@ -2,7 +2,7 @@
 
 Complete API reference for DisplayKit elements.
 
-## Table of Contents
+# Table of Contents
 
 - [DisplayCanvas](#displaycanvas)
 - [DisplayElement](#displayelement)
@@ -10,58 +10,52 @@ Complete API reference for DisplayKit elements.
 
 ---
 
-## DisplayCanvas
+# DisplayCanvas
 
 Root container for all UI elements.
 
-### Properties
+## Properties
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `Id` | `int?` | Unique canvas identifier (auto-generated) |
-| `SortOrder` | `int?` | UI layering priority (higher = on top) |
-| `DefaultVisibility` | `CanvasVisibility` | Initial visibility for new observers (`Visible`/`Hidden`) |
-| `Observers` | `Dictionary<int, ObserverStatus>` | Players tracking with their status |
-| `IdToElement` | `Dictionary<int, IDisplayElement>` | Element lookup by ID |
-| `IsGloballySpawned` | `bool` | Whether canvas spawns for all players (global canvas) |
-| `IdGenerator` | `RecyclableIdGenerator` | ID generator for child elements |
+| Property            | Type                               | Description                                               |
+|---------------------|------------------------------------|-----------------------------------------------------------|
+| `Id`                | `int?`                             | Unique canvas identifier (auto-generated)                 |
+| `SortOrder`         | `int?`                             | UI layering priority (higher = on top)                    |
+| `DefaultVisibility` | `CanvasVisibility`                 | Initial visibility for new observers (`Visible`/`Hidden`) |
+| `Observers`         | `Dictionary<int, ObserverStatus>`  | Players tracking with their status                        |
+| `IdToElement`       | `Dictionary<int, IDisplayElement>` | Element lookup by ID                                      |
+| `IsGloballySpawned` | `bool`                             | Whether canvas spawns for all players (global canvas)     |
+| `IdGenerator`       | `RecyclableIdGenerator`            | ID generator for child elements                           |
 
-### Methods
+## Methods
 
-#### Spawning
+### Spawning
 
-| Method | Description |
-|--------|-------------|
-| `Spawn()` | Send canvas to ALL current players AND late joiners (becomes global) |
-| `Spawn(int connectionId)` | Send to specific player ONLY (per-player canvas) |
-| `Spawn(ReferenceHub hub)` | Send to specific player by hub |
+| Method                    | Description                                                          |
+|---------------------------|----------------------------------------------------------------------|
+| `Spawn()`                 | Send canvas to ALL current players AND late joiners (becomes global) |
+| `Spawn(int connectionId)` | Send to specific player ONLY (per-player canvas)                     |
+| `Spawn(ReferenceHub hub)` | Send to specific player by hub                                       |
 
-#### Visibility
+### Visibility
 
-| Method | Description |
-|--------|-------------|
-| `Show()` | Show canvas to all observers |
-| `Hide()` | Hide canvas from all observers |
-| `Show(int connectionId)` | Show to specific player |
-| `Hide(int connectionId)` | Hide from specific player |
-| `Show(ReferenceHub hub)` | Show to specific player by hub |
-| `Hide(ReferenceHub hub)` | Hide from specific player by hub |
-| `SetVisibility(bool visible)` | Set visibility for all observers |
+| Method                                          | Description                        |
+|-------------------------------------------------|------------------------------------|
+| `Show()`                                        | Show canvas to all observers       |
+| `Hide()`                                        | Hide canvas from all observers     |
+| `Show(int connectionId)`                        | Show to specific player            |
+| `Hide(int connectionId)`                        | Hide from specific player          |
+| `Show(ReferenceHub hub)`                        | Show to specific player by hub     |
+| `Hide(ReferenceHub hub)`                        | Hide from specific player by hub   |
+| `SetVisibility(bool visible)`                   | Set visibility for all observers   |
 | `SetVisibility(int connectionId, bool visible)` | Set visibility for specific player |
 
-#### Lifecycle
+### Lifecycle
 
-| Method | Description |
-|--------|-------------|
+| Method      | Description                                  |
+|-------------|----------------------------------------------|
 | `Destroy()` | Destroy canvas from all players and clean up |
 
-#### Events
-
-| Event | Description |
-|-------|-------------|
-| `OnPlayerCanvasConstructed` | Fired when a player successfully constructs this canvas |
-
-### Usage Examples
+## Usage Examples
 
 ```csharp
 // Create global canvas
@@ -83,33 +77,27 @@ canvas.Hide();
 canvas.Show(connectionId);
 canvas.Hide(connectionId);
 
-// Subscribe to event
-canvas.OnPlayerCanvasConstructed += (connection) =>
-{
-    Debug.Log($"Canvas constructed for {connection.connectionId}");
-};
-
 // Clean up
 canvas.Destroy();
 ```
 
 ---
 
-## DisplayElement
+# DisplayElement
 
 Generic container element for organizing UI layout. Inherits all styling properties from `Element<T>`.
 
-### Methods
+## Methods
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `AddElement()` | `DisplayElement` | Add a child container element |
-| `AddText(string text = "")` | `DisplayText` | Add a child text element |
-| `Remove()` | `void` | Remove element from hierarchy |
+| Method                      | Returns          | Description                   |
+|-----------------------------|------------------|-------------------------------|
+| `AddElement()`              | `DisplayElement` | Add a child container element |
+| `AddText(string text = "")` | `DisplayText`    | Add a child text element      |
+| `Remove()`                  | `void`           | Remove element from hierarchy |
 
-### Style Data Containers
+## Style Data Containers
 
-DisplayElement has access to all style containers (see [Style Properties](DisplayKit-StyleProperties.md)):
+DisplayElement has access to all style containers (see [[Style Properties | DisplayKit-StyleProperties]]):
 
 - `Background` - Background color
 - `Flex` - Flexbox layout
@@ -121,7 +109,7 @@ DisplayElement has access to all style containers (see [Style Properties](Displa
 - `Transform` - Translation, rotation, scale
 - `Display` - Visibility, opacity, display mode
 
-### Usage Example
+## Usage Example
 
 ```csharp
 // Create container
@@ -148,33 +136,33 @@ panel.Remove();
 
 ---
 
-## DisplayText
+# DisplayText
 
 Text display element. Inherits all styling properties from `Element<Label>` plus text-specific properties.
 
-### Properties
+## Properties
 
-| Property | Type | Description |
-|----------|------|-------------|
+| Property  | Type     | Description                 |
+|-----------|----------|-----------------------------|
 | `Content` | `string` | The text content to display |
 
-### Methods
+## Methods
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `AddElement()` | `DisplayElement` | Add a child container element |
-| `AddText(string text = "")` | `DisplayText` | Add a child text element |
-| `Remove()` | `void` | Remove element from hierarchy |
+| Method                      | Returns          | Description                   |
+|-----------------------------|------------------|-------------------------------|
+| `AddElement()`              | `DisplayElement` | Add a child container element |
+| `AddText(string text = "")` | `DisplayText`    | Add a child text element      |
+| `Remove()`                  | `void`           | Remove element from hierarchy |
 
-### Style Data Containers
+## Style Data Containers
 
 DisplayText has access to all style containers plus:
 
 - `Text` - Font, size, color, alignment, shadow, etc.
 
-See [Style Properties - Text](DisplayKit-StyleProperties.md#text-textdata) for complete text styling reference.
+See [[Style Properties - Text | DisplayKit-StyleProperties#text-textdata]] for complete text styling reference.
 
-### Usage Example
+## Usage Example
 
 ```csharp
 // Create text
@@ -207,24 +195,24 @@ label.Remove();
 
 ---
 
-## Base Element Properties
+# Base Element Properties
 
 All elements (`DisplayCanvas`, `DisplayElement`, `DisplayText`) share these base properties:
 
-### Hierarchical Properties
+## Hierarchical Properties
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `Id` | `int?` | Unique element ID within canvas |
-| `Root` | `DisplayCanvas` | Root canvas containing this element |
-| `Parent` | `IDisplayElement` | Parent element in hierarchy |
-| `Children` | `List<IDisplayElement>` | Child elements |
-| `Base` | `T` | Wrapped Unity VisualElement |
-| `BaseElement` | `VisualElement` | Base element exposed via interface |
-| `IsLoaded` | `bool` | Whether element has finished loading |
-| `HasChanges` | `bool` | Whether element has unsynchronized changes |
+| Property      | Type                    | Description                                |
+|---------------|-------------------------|--------------------------------------------|
+| `Id`          | `int?`                  | Unique element ID within canvas            |
+| `Root`        | `DisplayCanvas`         | Root canvas containing this element        |
+| `Parent`      | `IDisplayElement`       | Parent element in hierarchy                |
+| `Children`    | `List<IDisplayElement>` | Child elements                             |
+| `Base`        | `T`                     | Wrapped Unity VisualElement                |
+| `BaseElement` | `VisualElement`         | Base element exposed via interface         |
+| `IsLoaded`    | `bool`                  | Whether element has finished loading       |
+| `HasChanges`  | `bool`                  | Whether element has unsynchronized changes |
 
-### Usage Example
+## Usage Example
 
 ```csharp
 // Access hierarchy
@@ -234,22 +222,16 @@ DisplayCanvas root = element.Root;
 // Add to parent (automatic when using AddElement/AddText)
 DisplayElement child = parent.AddElement();
 
-// Check loaded state
-if (child.IsLoaded)
-{
-    // Element is ready
-}
-
 // Check for pending changes
 if (child.HasChanges)
 {
-    // Changes will be synced this frame
+    // Changes will be automatically synced this frame
 }
 ```
 
 ---
 
-## Next Steps
+# Next Steps
 
 - [Style Properties](DisplayKit-StyleProperties) - Complete styling reference
 - [Examples](DisplayKit-Examples) - Practical usage examples
