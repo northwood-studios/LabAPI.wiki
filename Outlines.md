@@ -12,14 +12,24 @@ For easier programming, both base game and wrapper classes for players and picku
 These allow you to add an outline without the need to get the controller from somewhere in the object's hierarchy.
 
 ### Adding outline
+
+To a single player
 ```cs
-OutlineEffect effect = new OutlineEffect(0, Color.red, 5, 0, true, false, null);
+OutlineEffect effect = new OutlineEffect(0, Color.yellow, 3, 0, true, false, modifiersList);
+
+bool result = player.TryAddOutline(effect.Clone());
+```
+
+
+To multiple players
+```cs
+OutlineEffect effect = new OutlineEffect(0, Color.red, 5, 0, true, false, modifiersList);
 
 foreach(Player player in Player.ReadyList)
 {
-	bool res = player.TryAddOutline(effect.Clone());
+	bool result = player.TryAddOutline(effect.Clone());
 
-	// use res for whatever.. will fail if the player is not IFpcRole
+	// use result for whatever.. will fail if the player is not IFpcRole
 }
 ```
 
@@ -29,12 +39,13 @@ foreach(Player player in Player.ReadyList)
 
 ### Removing outline
 ```cs
-int outlineId = 12345;
-Player player = Player.Get(someHub);
+OutlineEffect effect = new OutlineEffect(0, Color.yellow, 3, 0, true, false, modifiersList);
+
+player.TryAddOutline(effect.Clone());
 
 // either remove by outline id
 
-bool res = player.TryRemoveOutline(12345);
+bool res = player.TryRemoveOutline(effect.OutlineId);
 
 //or you can use the reference for the player-specific instance
 
