@@ -255,7 +255,7 @@ Select the references you need, click `Add`, then OK.
 # .NET CLI
 
 <details>
-<summary>0. Create a Solution</summary>
+<summary>1. Create a Solution</summary>
 
 **This step is optional.**
 
@@ -270,7 +270,7 @@ dotnet new sln
 </details>
 
 <details>
-<summary>1. Create a Project</summary>
+<summary>2. Create a Project</summary>
 
 Create a project with the `classlib` template.
 If you've created a solution, add the project to it.
@@ -285,7 +285,7 @@ cd $PluginName
 </details>
 
 <details>
-<summary>2. Add LabAPI</summary>
+<summary>3. Add LabAPI</summary>
 
 Install the `Northwood.LabAPI` package from NuGet.
 
@@ -304,7 +304,7 @@ dotnet add package Northwood.LabAPI
 </details>
 
 <details>
-<summary>3. Edit the csproj</summary>
+<summary>4. Edit the csproj</summary>
 
 Open the csproj in a text editor.
 
@@ -315,7 +315,7 @@ nvim $PluginName.csproj
 </details>
 
 <details>
-<summary>4. Change Target Framework to net48</summary>
+<summary>5. Change Target Framework to net48</summary>
 
 Set the `TargetFramework` property to `net48` (no period there).
 
@@ -328,7 +328,7 @@ See also: [why these properties?](#project-properties)
 </details>
 
 <details>
-<summary>5. Add References</summary>
+<summary>6. Add References</summary>
 
 **See the [dedicated server](#dedicated-server) section to locate assemblies.**
 
@@ -350,7 +350,7 @@ This makes the project file a bit cleaner, and helps collaboration if you're wor
 </details>
 
 <details>
-<summary>6. Write Your Plugin</summary>
+<summary>7. Write Your Plugin</summary>
 
 **Check out [[this article | Writing-Your-First-Plugin]] on writing your first plugin.**
 
