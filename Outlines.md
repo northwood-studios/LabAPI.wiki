@@ -41,6 +41,9 @@ foreach(Player player in Player.ReadyList)
 > Do not add a single outline instance to multiple controllers, it will result in unintended behaviour.<br>
 > Use `OutlineEffect::Clone()` or the copy constructor to give it to multiple controllers from 1 template you create.
 
+> [!IMPORTANT]
+> In some cases, adding an outline may require 1 frame delay if you attempt to give it right after spawning item/changing player role.<br>
+
 ### Removing outline
 ```cs
 OutlineEffect effect = new OutlineEffect(0, Color.yellow, 3, 0, true, false, null);
