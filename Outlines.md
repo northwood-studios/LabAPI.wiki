@@ -57,7 +57,8 @@ player.TryAddOutline(effect);
 
 bool res = player.TryRemoveOutline(effect.OutlineId);
 
-// or you can use the reference for the **player-specific** instance
+// or you can use the reference for the **player-specific** instance you received from the clone method or copy ctor
+// both approaches are completely valid and its only up to you which one you prefer storing if your working with multiple outlines!
 res = player.TryRemoveOutline(myOutlineEffect);
 ```
 
