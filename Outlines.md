@@ -75,7 +75,10 @@ Each base outline has these properties:
 - `Modifiers` - Read-only collection of modifiers initialised by the constructor. All modifiers in the collection are synchronised with the client.
 
 ### Modifying outlines
-Outline properties are synchronised only once during creation. To support dynamic client-side changes, we provide a modifier system that can update outline properties using values such as distance, health, or custom float values.<br>
+Outline properties are synchronised only once during creation. 
+
+In order to dynamically change properties, you need to use the outline modifiers. This lets you change properties based on player's distance, health, network time or simply a float value you choose.
+
 ## Implementations
 
 ### OutlineEffect
