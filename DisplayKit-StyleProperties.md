@@ -631,8 +631,6 @@ element.Scale(2);
 element.Rotate(90);
 element.Translate(50f, 50f);
 
-// Transform around center
-element.CenterTransformOrigin();
 // Transform around center-top
 element.WithTransformOrigin(Length.Percent(50), 0);
 ```
@@ -691,6 +689,8 @@ element.Display.Visibility = Visibility.Visible;
 element.Display.Visibility = Visibility.Hidden;
 ```
 
+</details>
+
 <details>
 <summary>Extension</summary>
 
@@ -729,8 +729,6 @@ element.WithVisibility(Visibility.Hidden);
 // Same as above
 element.WithVisibility(false);
 ```
-
-</details>
 
 </details>
 

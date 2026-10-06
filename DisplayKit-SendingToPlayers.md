@@ -8,7 +8,6 @@ This guide covers how to spawn canvases for all (or specific) players, as well a
 - [Spawning to All Players](#spawning-to-all-players)
 - [Spawning to Specific Players](#spawning-to-specific-players)
 - [Visibility Control](#visibility-control)
-- [Canvas Events](#canvas-events)
 
 ---
 

@@ -7,7 +7,7 @@ This guide covers how to remove elements and canvases.
 - [Hide or Delete](#hide-or-delete)
 - [Removing a Single Element](#removing-a-single-element)
 - [Removing All Children](#removing-all-children)
-- [Despawning a Canvas](#despawning-a-canvas)
+- [Despawning a Canvas](#destroying-a-canvas)
 - [Cleanup Best Practices](#cleanup-best-practices)
 
 ---
@@ -169,7 +169,7 @@ public void OnDisabled()
 ### Round Reset
 
 ```csharp
-public override void OnServerRoundEnded(RoundEndedEventArgs ev)
+public override void OnServerRoundRestarted()
 {
     // Despawn all UI canvases
     foreach (DisplayCanvas canvas in _myCanvases)
@@ -177,6 +177,7 @@ public override void OnServerRoundEnded(RoundEndedEventArgs ev)
         canvas.Destroy();
     }
 
+    _myCanvases.Clear();
     //additional cleanup
 }
 ```
