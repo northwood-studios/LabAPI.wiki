@@ -1,6 +1,6 @@
 # DisplayKit Examples
 
-The [DisplayKit examples project](https://github.com/northwood-studios/LabAPI/tree/master/LabApi.Examples/DisplayKit/DisplayKitExamples)
+The [DisplayKit examples project](https://github.com/northwood-studios/LabAPI/tree/public-beta/LabApi.Examples/DisplayKit/DisplayKitExamples)
 showcases some common use-cases of the UI framework.
 
 Each example can be enabled or disabled.
