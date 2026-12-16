@@ -104,8 +104,6 @@ container.Spacing.MarginRight = new Length(20, LengthUnit.Pixel);
 
 ## Container Element Methods
 
-[//]: # (TODO: will we keep these methods in Element, allowing for elements in DisplayText too?)
-
 | Method                 | Returns          | Description                   |
 |------------------------|------------------|-------------------------------|
 | `AddElement()`         | `DisplayElement` | Add a child container element |
