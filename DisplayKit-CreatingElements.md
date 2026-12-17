@@ -1,11 +1,13 @@
 # Creating Elements
 
-This guide covers how to create canvases and elements in DisplayKit.
+This guide covers some common approaches for creating DisplayKit elements.
+
+For more customization, see the [[element reference | DisplayKit-ElementReference]]
 
 > [!IMPORTANT]
 > You will have to add a reference to `UnityEngine.UIElementsModule` and `UnityEngine.TextRenderingModule` to use certain properties.
 
-## Table of Contents
+# Table of Contents
 
 - [Creating a Canvas](#creating-a-canvas)
 - [Adding Container Elements](#adding-container-elements)
@@ -14,9 +16,13 @@ This guide covers how to create canvases and elements in DisplayKit.
 
 ---
 
-## Creating a Canvas
+# Creating a Canvas
 
-Use the static factory method to create a new canvas:
+Use the static factory method to create a new canvas.
+Canvases are visible by default when they're spawned.
+
+<details>
+<summary>Code</summary>
 
 ```csharp
 using DisplayKit.Elements;
@@ -26,10 +32,10 @@ using UnityEngine;
 DisplayCanvas canvas = DisplayCanvas.Create();
 
 // Configure canvas properties
-canvas.DefaultVisibility = CanvasVisibility.Visible; // or Hidden, with Visible being default
+// Canvases are visible by default (if spawned)
+// canvas.DefaultVisibility = CanvasVisibility.Hidden;
 canvas.SortOrder = 10; // UI layering order
 
-// Set background color
 canvas.Background.Color = new Color(0.1f, 0.1f, 0.1f, 0.9f);
 
 // Sets default text color for all text elements in this canvas
@@ -38,22 +44,36 @@ canvas.Text.Color = Color.white;
 // Make it fill the screen
 canvas.Flex.Grow = 1f;
 ```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
 ![Result](Images/example2.png)
 
-### Canvas Properties
+</details>
 
-| Property | Type | Description |
-|----------|------|-------------|
+## Canvas Properties
+
+> [!NOTE]
+> The properties below are specific to canvases.
+> See also: [[element reference | DisplayKit-ElementReference]]
+
+| Property            | Type               | Description                                |
+|---------------------|--------------------|--------------------------------------------|
 | `DefaultVisibility` | `CanvasVisibility` | Initial visibility (`Visible` or `Hidden`) |
-| `SortOrder` | `int?` | UI layering priority (higher = on top) |
+| `SortOrder`         | `int?`             | UI layering priority (higher = on top)     |
 
 See [Style Properties](DisplayKit-StyleProperties#text-textdata) for all styling options.
 
----
+# Adding Container Elements
 
-## Adding Container Elements
+Container elements (`DisplayElement`) can hold other elements and are used for layout organization.
+They are effectively `<div>`s.
 
-Container elements (`DisplayElement`) can hold other elements and are used for layout organization:
+<details>
+<summary>Code</summary>
 
 ```csharp
 // Add a container to the canvas
@@ -72,22 +92,33 @@ container.Spacing.MarginTop = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginLeft = new Length(20, LengthUnit.Pixel);
 container.Spacing.MarginRight = new Length(20, LengthUnit.Pixel);
 ```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
 ![Result](Images/example3.png)
 
-### Container Element Methods
+</details>
 
-| Method | Returns | Description |
-| --- | --- | --- |
-| `AddElement()` | `DisplayElement` | Add a child container element |
-| `AddText(string text)` | `DisplayText` | Add a child text element |
+## Container Element Methods
+
+| Method                 | Returns          | Description                   |
+|------------------------|------------------|-------------------------------|
+| `AddElement()`         | `DisplayElement` | Add a child container element |
+| `AddText(string text)` | `DisplayText`    | Add a child text element      |
 
 See [Style Properties](DisplayKit-StyleProperties#text-textdata) for all styling options.
 
 ---
 
-## Adding Text Elements
+# Adding Text Elements
 
-Text elements (`DisplayText`) display text content:
+Text elements (`DisplayText`) display text content.
+
+<details>
+<summary>Code</summary>
 
 ```csharp
 // Add text to an element
@@ -110,21 +141,37 @@ titleText.Text.TextShadow = new TextShadow
 // Configure spacing
 titleText.Spacing.MarginBottom = 10f;
 ```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
 ![Result](Images/example4.png)
 
-### Text Element Properties
+</details>
 
-| Property | Type | Description |
-| --- | --- | --- |
-| `Value` | `string` | The text content to display |
+## Text Element Properties
 
-See [Style Properties](DisplayKit-StyleProperties#text-textdata) for all text styling options.
+> [!NOTE]
+> The properties below are specific to text elements.
+> See also: [[element reference | DisplayKit-ElementReference]]
+
+| Property | Type     | Description                 |
+|----------|----------|-----------------------------|
+| `Value`  | `string` | The text content to display |
+
+> [!TIP]
+> See [[Style Properties | DisplayKit-StyleProperties#text-textdata]] for all text styling options.
 
 ---
 
-## Nested Elements
+# Nested Elements
 
-Build complex hierarchies by nesting elements:
+Build complex hierarchies by nesting elements.
+
+<details>
+<summary>Code</summary>
 
 ```csharp
 // Create main container
@@ -149,9 +196,18 @@ rightPanel.Background.Color = new Color(0.15f, 0.15f, 0.15f);
 DisplayText leftText = leftPanel.AddText("Left Panel");
 DisplayText rightText = rightPanel.AddText("Right Panel");
 ```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
 ![Result](Images/example5.png)
 
-### Hierarchy Example
+</details>
+
+<details>
+<summary>Hierarchy Example</summary>
 
 ```
 Canvas (root)
@@ -162,11 +218,19 @@ Canvas (root)
         └── Text: "Right Panel"
 ```
 
+</details>
+
 ---
 
-## Common Patterns
+# Common Patterns
 
-### Centered Content
+> [!TIP]
+> See also: [flexbox on MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts)
+
+## Centered Content
+
+<details>
+<summary>Code</summary>
 
 ```csharp
 DisplayCanvas canvas = DisplayCanvas.Create();
@@ -178,9 +242,20 @@ canvas.Text.Color = Color.white;
 
 DisplayText text = canvas.AddText("Centered Text");
 ```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
 ![Result](Images/example6.png)
 
-### Full-Screen Panel
+</details>
+
+## Full-Screen Panel
+
+<details>
+<summary>Code</summary>
 
 ```csharp
 DisplayCanvas canvas = DisplayCanvas.Create();
@@ -191,9 +266,20 @@ panel.Size.Width = Length.Percent(100f);
 panel.Size.Height = Length.Percent(100f);
 panel.Background.Color = Color.black;
 ```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
 ![Result](Images/example7.png)
 
-### Horizontal Layout
+</details>
+
+## Horizontal Layout
+
+<details>
+<summary>Code</summary>
 
 ```csharp
 DisplayElement row = canvas.AddElement();
@@ -204,9 +290,20 @@ row.AddText("Item 1");
 row.AddText("Item 2");
 row.AddText("Item 3");
 ```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
 ![Result](Images/example8.png)
 
-### Vertical Layout
+</details>
+
+## Vertical Layout
+
+<details>
+<summary>Code</summary>
 
 ```csharp
 DisplayElement column = canvas.AddElement();
@@ -217,12 +314,20 @@ column.AddText("Title");
 column.AddText("Subtitle");
 column.AddText("Description");
 ```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
 ![Result](Images/example9.png)
+
+</details>
 
 ---
 
-## Next Steps
+# Next Steps
 
-- [Modifying Elements](DisplayKit-ModifyingElements) - Learn how to update elements after creation
-- [Sending to Players](DisplayKit-SendingToPlayers) - Understand per-player vs global canvases
-- [Style Properties](DisplayKit-StyleProperties) - Explore all styling options
+- [[Modifying Elements | DisplayKit-ModifyingElements]] - Learn how to update elements after creation
+- [[Sending to Players | DisplayKit-SendingToPlayers]] - Understand per-player vs global canvases
+- [[Style Properties | DisplayKit-StyleProperties]] - Explore all styling options
