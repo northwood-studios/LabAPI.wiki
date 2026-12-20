@@ -1,4 +1,4 @@
-# SCP SL Layer Collision Matrix
+# SCP:SL Layer Collision Matrix
 
 ## Collision matrix
 
