@@ -94,11 +94,13 @@ This allows developers to specify the target `Team` for outline visibility. Spec
 For example, this is used for SCP teammate outlines, with SCP-079 being excluded as it is not meant to see outlines of his teammates as other SCPs do.
 
 ### TeamBasedOutlineEffect
+
 This allows developers to specify the target `Team` for outline visibility. Specific `Role` values within the `Team` can also be excluded.
 
 For example, this is used for SCP teammate outlines, with SCP-079 being excluded as it is not meant to see outlines of his teammates as other SCPs do.
 
 ### SelectionBasedOutlineEffect
+
 Allows developers to specify which `ReferenceHub`s will see the outline.
 
 ## Modifiers
